@@ -136,3 +136,85 @@ export function SearchIcon(p: IconProps) {
     </svg>
   );
 }
+
+export function AlgebraIcon(p: IconProps) {
+  return (
+    <svg {...base} {...p}>
+      <path d="M4 8l7 9" />
+      <path d="M11 8l-7 9" />
+      <path d="M15 5.5a2 2 0 1 1 3.4 1.4L15 10.5h4" />
+      <path d="M14 19h6" />
+    </svg>
+  );
+}
+
+export function ChevronDownIcon(p: IconProps) {
+  return (
+    <svg {...base} {...p}>
+      <path d="M6 9l6 6 6-6" />
+    </svg>
+  );
+}
+
+export function ChevronRightIcon(p: IconProps) {
+  return (
+    <svg {...base} {...p}>
+      <path d="M9 6l6 6-6 6" />
+    </svg>
+  );
+}
+
+export function ArrowLeftIcon(p: IconProps) {
+  return (
+    <svg {...base} {...p}>
+      <path d="M19 12H5" />
+      <path d="M12 19l-7-7 7-7" />
+    </svg>
+  );
+}
+
+export function FlaskIcon(p: IconProps) {
+  return (
+    <svg {...base} {...p}>
+      <path d="M9 3h6" />
+      <path d="M10 3v6L4.5 18.5A1.7 1.7 0 0 0 6 21h12a1.7 1.7 0 0 0 1.5-2.5L14 9V3" />
+      <path d="M7.5 15h9" />
+    </svg>
+  );
+}
+
+export function BulbIcon(p: IconProps) {
+  return (
+    <svg {...base} {...p}>
+      <path d="M9 18h6" />
+      <path d="M10 21h4" />
+      <path d="M12 3a6 6 0 0 0-3.6 10.8c.6.5 1.1 1.3 1.1 2.2h5c0-.9.5-1.7 1.1-2.2A6 6 0 0 0 12 3z" />
+    </svg>
+  );
+}
+
+export function PencilIcon(p: IconProps) {
+  return (
+    <svg {...base} {...p}>
+      <path d="M17 3l4 4L8 20H4v-4z" />
+      <path d="M14 6l4 4" />
+    </svg>
+  );
+}
+
+export function DotIcon(p: IconProps) {
+  return (
+    <svg {...base} {...p}>
+      <circle cx="12" cy="12" r="3" fill="currentColor" />
+    </svg>
+  );
+}
+
+export function LeafIcon(p: IconProps) {
+  return (
+    <svg {...base} {...p}>
+      <path d="M5 19c0-8 5-14 15-15-1 10-7 15-15 15z" />
+      <path d="M5 19l7-7" />
+    </svg>
+  );
+}

@@ -1,9 +1,9 @@
-import type { FeatureDef } from '../features/registry';
+import type { TabDef, TabId } from '../features/registry';
 
 interface BottomNavProps {
-  items: FeatureDef[];
-  activeId: string;
-  onSelect: (id: string) => void;
+  items: TabDef[];
+  activeId: TabId;
+  onSelect: (id: TabId) => void;
 }
 
 export function BottomNav({ items, activeId, onSelect }: BottomNavProps) {
@@ -19,7 +19,9 @@ export function BottomNav({ items, activeId, onSelect }: BottomNavProps) {
             aria-current={active ? 'page' : undefined}
             onClick={() => onSelect(id)}
           >
-            <Icon className="bottom-nav__icon" />
+            <span className="bottom-nav__pill">
+              <Icon className="bottom-nav__icon" />
+            </span>
             <span className="bottom-nav__label">{label}</span>
           </button>
         );

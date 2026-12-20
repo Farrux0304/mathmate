@@ -13,19 +13,38 @@ npm run dev      # so'ng brauzerda http://localhost:5173 ni oching
 
 ## Tuzilma
 
+Pastki menyu: **Fanlar**, **Kalkulyator**, **Grafik**. Fanlar → fan (Algebra, Geometriya, Fizika) → boblar → mavzu.
+Mavzu sahifasida bloklar: Nazariya, Formulalar, Hisoblagich, Misollar. Mazmuni yo'q bloklar o'rniga "Bu mavzu tez orada qo'shiladi" xabari chiqadi.
+
 ```
 src/
+  content/         fanlar kontenti: algebra.ts, geometry.ts, physics.ts, types.ts
   components/      umumiy UI: Header, BottomNav, MathView (KaTeX), ikonlar
   hooks/           useTheme (qorong'i/yorug'), useLocalStorage
-  utils/           Fraction (aniq kasrlar), sonlarni formatlash
   features/
-    registry.ts    bo'limlar ro'yxati — yangi bo'lim shu yerga qo'shiladi
-    calculator/    engine (math.js), tugmalar, tarix (20 ta, localStorage)
-    solver/        parser, ko'phad, solvers/ (linear, quadratic, sqrtSimplify)
-    graph/         compile (funksiya tahlili), view (zoom/siljitish), GraphCanvas (canvas chizish)
-    geometry/      exact (π va ildizli aniq sonlar), shapes/ (har bir shakl: hisob + chizma), Diagram (SVG)
-    physics/       units (birliklar va SI), topics (mavzular), monomial + accelerated (formulalar), solve, Scheme (SVG)
-    formulas/      formulalar ma'lumoti va ro'yxat ekrani
+    registry.ts    pastki menyu (3 ta bo'lim)
+    subjects/      Fanlar, Fan va Mavzu sahifalari, navigatsiya (nav.ts), hisoblagichlar xaritasi (meta.tsx)
+    calculator/    ilmiy kalkulyator
+    graph/         funksiya grafigi
+    solver/        tenglama yechuvchi (mavzular ichidan ochiladi)
+    geometry/      planimetriya shakllari (mavzular ichidan ochiladi)
+    physics/       fizika hisoblagichi (mavzular ichidan ochiladi)
+    formulas/      formulalar ma'lumoti, FormulaCard, "Barcha formulalar" ekrani
 ```
 
-Yangi bo'lim (masalan, Grafik): `src/features/graph/Graph.tsx` yarating va `features/registry.ts` ga bitta yozuv qo'shing.
+## Yangi mavzu qo'shish
+
+Faqat `src/content/<fan>.ts` faylidagi kerakli bobga yozuv qo'shing — kod o'zgarmaydi:
+
+```ts
+{
+  id: 'yangi-mavzu',            // fan ichida takrorlanmas
+  title: 'Mavzu nomi',
+  kind: 'topic',                // 'topic' | 'problems' | 'lab' | 'project'
+  tools: ['graph'],             // ixtiyoriy: 'solver' | 'graph' | 'geometry' | 'physics'
+  physicsTopics: ['newton'],    // ixtiyoriy: fizika hisoblagichidagi bo'limlar
+  formulas: ['pythagoras'],     // ixtiyoriy: features/formulas/data.ts dagi id lar
+  theory: ['Xatboshi...'],      // ixtiyoriy
+  examples: [{ problem: '...', answer: '...' }], // ixtiyoriy
+}
+```

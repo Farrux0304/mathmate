@@ -12,7 +12,14 @@ import { UNITS } from './units';
 type GChoice = '9.8' | '10';
 const G_VALUES: Record<GChoice, Fraction> = { '9.8': new Fraction(49, 5), '10': new Fraction(10) };
 
-export function Physics() {
+interface PhysicsProps {
+  /** Faqat shu bo'limlarni ko'rsatish (topics.ts dagi id lar). Berilmasa — hammasi. */
+  only?: string[];
+}
+
+export function Physics({ only }: PhysicsProps = {}) {
+  const visibleTopics = only?.length ? TOPICS.filter((t) => only.includes(t.id)) : TOPICS;
+  const topicList = visibleTopics.length ? visibleTopics : TOPICS;
   const [topicId, setTopicId] = useLocalStorage<string>('mathmate.phys.topic', TOPICS[0].id);
   const [formulaIds, setFormulaIds] = useLocalStorage<Record<string, string>>('mathmate.phys.formula', {});
   const [inputs, setInputs] = useLocalStorage<Record<string, Record<string, FieldInput>>>('mathmate.phys.inputs', {});
@@ -20,7 +27,7 @@ export function Physics() {
   const [solution, setSolution] = useState<PhysicsSolution | null>(null);
   const [error, setError] = useState<string | null>(null);
 
-  const topic = TOPICS.find((t) => t.id === topicId) ?? TOPICS[0];
+  const topic = topicList.find((t) => t.id === topicId) ?? topicList[0];
   const formula = topic.formulas.find((f) => f.id === formulaIds[topic.id]) ?? topic.formulas[0];
   const values = inputs[formula.id] ?? {};
 
@@ -59,7 +66,7 @@ export function Physics() {
   return (
     <div className="phys">
       <section className="phys-topics" aria-label="Mavzuni tanlang">
-        {TOPICS.map((t) => (
+        {topicList.map((t) => (
           <button
             key={t.id}
             type="button"

@@ -1,13 +1,13 @@
 import { useMemo, useState } from 'react';
-import { MathView } from '../../components/MathView';
 import { SearchIcon } from '../../components/icons';
+import { FormulaCard } from './FormulaCard';
 import { FORMULAS, TOPIC_LABELS, TOPIC_ORDER, type FormulaTopic } from './data';
 
 type Filter = 'all' | FormulaTopic;
 
-export function Formulas() {
+export function Formulas({ initialFilter = 'all' }: { initialFilter?: Filter } = {}) {
   const [query, setQuery] = useState('');
-  const [filter, setFilter] = useState<Filter>('all');
+  const [filter, setFilter] = useState<Filter>(initialFilter);
 
   const groups = useMemo(() => {
     const q = query.trim().toLowerCase();
@@ -59,25 +59,7 @@ export function Formulas() {
         <section key={g.topic} className="formula-group">
           <h2 className="section-title">{TOPIC_LABELS[g.topic]}</h2>
           {g.items.map((f) => (
-            <article key={f.id} className="card formula">
-              <h3 className="formula__name">{f.name}</h3>
-              <div className="formula__tex">
-                <MathView tex={f.tex} block />
-              </div>
-              <p className="formula__desc">{f.description}</p>
-              {f.legend && (
-                <dl className="formula__legend">
-                  {f.legend.map(([sym, text]) => (
-                    <div key={sym} className="formula__legend-row">
-                      <dt>
-                        <MathView tex={sym} />
-                      </dt>
-                      <dd>{text}</dd>
-                    </div>
-                  ))}
-                </dl>
-              )}
-            </article>
+            <FormulaCard key={f.id} formula={f} />
           ))}
         </section>
       ))}

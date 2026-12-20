@@ -14,7 +14,7 @@ export function useTheme() {
   useEffect(() => {
     document.documentElement.dataset.theme = theme;
     const meta = document.querySelector('meta[name="theme-color"]');
-    meta?.setAttribute('content', theme === 'dark' ? '#0f1117' : '#ffffff');
+    meta?.setAttribute('content', theme === 'dark' ? '#1F1B17' : '#FBF6EE');
   }, [theme]);
 
   const toggle = () => setTheme((t) => (t === 'dark' ? 'light' : 'dark'));
