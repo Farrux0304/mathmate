@@ -1,4 +1,5 @@
 import { useEffect } from 'react';
+import { applySystemBars } from './useNative';
 import { useLocalStorage } from './useLocalStorage';
 
 export type Theme = 'light' | 'dark';
@@ -15,6 +16,8 @@ export function useTheme() {
     document.documentElement.dataset.theme = theme;
     const meta = document.querySelector('meta[name="theme-color"]');
     meta?.setAttribute('content', theme === 'dark' ? '#1F1B17' : '#FBF6EE');
+    // Telefonda status bar rangini ham moslaymiz
+    void applySystemBars(theme);
   }, [theme]);
 
   const toggle = () => setTheme((t) => (t === 'dark' ? 'light' : 'dark'));

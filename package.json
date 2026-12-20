@@ -8,15 +8,22 @@
     "build": "tsc --noEmit && vite build",
     "preview": "vite preview",
     "typecheck": "tsc --noEmit",
+    "android:sync": "npm run build && npx cap sync android",
+    "android:apk": "npm run android:sync && node scripts/android-apk.mjs",
     "check": "rolldown scripts/check-inequalities.ts --file node_modules/.cache/mathmate/check-inequalities.mjs --format esm --platform node --log-level warn && node node_modules/.cache/mathmate/check-inequalities.mjs"
   },
   "dependencies": {
+    "@capacitor/android": "^9.2.0",
+    "@capacitor/app": "^9.0.2",
+    "@capacitor/core": "^9.2.0",
+    "@capacitor/status-bar": "^9.0.2",
     "katex": "^0.19.1",
     "mathjs": "^15.3.0",
     "react": "^19.3.1",
     "react-dom": "^19.3.1"
   },
   "devDependencies": {
+    "@capacitor/cli": "^9.2.0",
     "@types/katex": "^0.16.8",
     "@types/react": "^19.3.4",
     "@types/react-dom": "^19.3.0",

@@ -7,3 +7,13 @@ dist
 .claude/settings.local.json
 .env
 .env.*
+
+# Android build natijalari (loyiha fayllari commitga kiradi)
+android/app/build
+android/build
+android/.gradle
+android/local.properties
+android/.idea
+android/capacitor-cordova-android-plugins/build
+*.apk
+*.aab

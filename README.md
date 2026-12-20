@@ -13,6 +13,12 @@ npm run dev      # so'ng brauzerda http://localhost:5173 ni oching
 
 `npm run check` — tengsizlik yechuvchisi sinovlari (`scripts/check-inequalities.ts`). Har bir javob kutilgan matn bilan aynan solishtiriladi va sinov nuqtalarida tekshiriladi; xato bo'lsa buyruq muvaffaqiyatsiz tugaydi.
 
+## Android APK yasash
+
+Kerak: Android Studio (ichidagi Java 21 va Android SDK yetarli). `npm run android:apk` — saytni build qiladi, `android/` ga ko'chiradi (`npx cap sync android`) va debug APK yasaydi: `android/app/build/outputs/apk/debug/app-debug.apk`.
+Faqat Android loyihasini yangilash: `npm run android:sync`. Java/SDK topilmasa, `JAVA_HOME` va `ANDROID_HOME` ni ko'rsating (skript: `scripts/android-apk.mjs`).
+APK ni telefonga o'tkazib o'rnating (sozlamalarda "noma'lum manbalardan o'rnatish"ga ruxsat bering). `appId` (`uz.mathmate.app`) vaqtincha — `capacitor.config.ts` da.
+
 ## Tuzilma
 
 Pastki menyu: **Fanlar**, **Kalkulyator**, **Grafik**. Fanlar → fan (Algebra, Geometriya, Fizika) → boblar → mavzu.

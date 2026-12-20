@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">MathMate</string>
+    <string name="title_activity_main">MathMate</string>
+    <string name="package_name">uz.mathmate.app</string>
+    <string name="custom_url_scheme">uz.mathmate.app</string>
+</resources>

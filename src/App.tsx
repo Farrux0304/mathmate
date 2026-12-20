@@ -5,6 +5,7 @@ import { TABS, type TabId } from './features/registry';
 import { useSubjectsNav } from './features/subjects/nav';
 import { screenKey, screenSubject, screenTitle, Subjects } from './features/subjects/Subjects';
 import { useLocalStorage } from './hooks/useLocalStorage';
+import { useBackButton } from './hooks/useNative';
 import { useTheme } from './hooks/useTheme';
 
 export default function App() {
@@ -28,6 +29,20 @@ export default function App() {
     if (id === 'subjects' && inSubjects && screen.name !== 'home') open({ name: 'home' });
     setTab(id);
   };
+
+  // Telefonning "orqaga" tugmasi: Fanlar ichida bir pog'ona orqaga, Kalkulyator/Grafik'dan — Fanlar'ga,
+  // Fanlar bosh sahifasida — ilovani yopish (false qaytaramiz)
+  useBackButton(() => {
+    if (!inSubjects) {
+      setTab('subjects');
+      return true;
+    }
+    if (screen.name !== 'home') {
+      back();
+      return true;
+    }
+    return false;
+  });
 
   const ActiveComponent = active.Component;
 
