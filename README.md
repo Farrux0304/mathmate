@@ -24,6 +24,7 @@ src/
     solver/        parser, ko'phad, solvers/ (linear, quadratic, sqrtSimplify)
     graph/         compile (funksiya tahlili), view (zoom/siljitish), GraphCanvas (canvas chizish)
     geometry/      exact (π va ildizli aniq sonlar), shapes/ (har bir shakl: hisob + chizma), Diagram (SVG)
+    physics/       units (birliklar va SI), topics (mavzular), monomial + accelerated (formulalar), solve, Scheme (SVG)
     formulas/      formulalar ma'lumoti va ro'yxat ekrani
 ```
 

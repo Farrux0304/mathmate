@@ -1,9 +1,10 @@
 import type { ComponentType, SVGProps } from 'react';
-import { BookIcon, CalculatorIcon, GraphIcon, ShapesIcon, StepsIcon } from '../components/icons';
+import { AtomIcon, BookIcon, CalculatorIcon, GraphIcon, ShapesIcon, StepsIcon } from '../components/icons';
 import { Calculator } from './calculator/Calculator';
 import { Solver } from './solver/Solver';
 import { Graph } from './graph/Graph';
 import { Geometry } from './geometry/Geometry';
+import { Physics } from './physics/Physics';
 import { Formulas } from './formulas/Formulas';
 
 /**
@@ -50,6 +51,13 @@ export const FEATURES: FeatureDef[] = [
     title: 'Shakllar: yuza va perimetr',
     Icon: ShapesIcon,
     Component: Geometry,
+  },
+  {
+    id: 'physics',
+    label: 'Fizika',
+    title: 'Fizika masalalari',
+    Icon: AtomIcon,
+    Component: Physics,
   },
   {
     id: 'formulas',
