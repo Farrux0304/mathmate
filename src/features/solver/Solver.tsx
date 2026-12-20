@@ -1,6 +1,7 @@
 import { useRef, useState, type FormEvent } from 'react';
 import { MathView } from '../../components/MathView';
 import { useLocalStorage } from '../../hooks/useLocalStorage';
+import { StepFigure } from './Figures';
 import { EXAMPLES, MODE_LABELS, solve, SolveError, type Solution, type SolveMode } from './index';
 
 const HELPER_KEYS: Array<{ label: string; insert: string }> = [
@@ -15,7 +16,15 @@ const HELPER_KEYS: Array<{ label: string; insert: string }> = [
   { label: '/', insert: '/' },
 ];
 
-const MODES: SolveMode[] = ['auto', 'linear', 'quadratic', 'sqrt'];
+/** Tengsizlik belgilari — Avto va Tengsizlik rejimlarida ko'rinadi */
+const INEQUALITY_KEYS: Array<{ label: string; insert: string }> = [
+  { label: '>', insert: ' > ' },
+  { label: '<', insert: ' < ' },
+  { label: '≥', insert: ' >= ' },
+  { label: '≤', insert: ' <= ' },
+];
+
+const MODES: SolveMode[] = ['auto', 'linear', 'quadratic', 'inequality', 'sqrt'];
 
 export function Solver() {
   const [input, setInput] = useLocalStorage<string>('mathmate.solver.input', '');
@@ -61,12 +70,19 @@ export function Solver() {
     run(ex, mode);
   };
 
-  const examples = mode === 'auto' ? [EXAMPLES.linear[0], EXAMPLES.quadratic[0], EXAMPLES.sqrt[0]] : EXAMPLES[mode];
+  const examples =
+    mode === 'auto' ? [EXAMPLES.linear[0], EXAMPLES.quadratic[0], EXAMPLES.inequality[0], EXAMPLES.sqrt[0]] : EXAMPLES[mode];
+  const keys =
+    mode === 'auto' || mode === 'inequality'
+      ? [...HELPER_KEYS.filter((k) => mode === 'auto' || k.label !== '='), ...INEQUALITY_KEYS]
+      : HELPER_KEYS;
+  const placeholder =
+    mode === 'sqrt' ? 'Masalan: √72' : mode === 'inequality' ? 'Masalan: x^2 - 5x + 6 > 0' : 'Masalan: 3x + 5 = 20';
 
   return (
     <div className="solver">
       <section className="card">
-        <div className="seg seg--full" role="tablist" aria-label="Masala turi">
+        <div className="seg seg--full seg--wrap" role="tablist" aria-label="Masala turi">
           {MODES.map((m) => (
             <button
               key={m}
@@ -95,7 +111,7 @@ export function Solver() {
             className="text-input mono"
             value={input}
             onChange={(e) => setInput(e.target.value)}
-            placeholder={mode === 'sqrt' ? 'Masalan: √72' : 'Masalan: 3x + 5 = 20'}
+            placeholder={placeholder}
             autoComplete="off"
             autoCapitalize="off"
             autoCorrect="off"
@@ -108,7 +124,7 @@ export function Solver() {
         </form>
 
         <div className="helper-keys" aria-label="Yordamchi belgilar">
-          {HELPER_KEYS.map((k) => (
+          {keys.map((k) => (
             <button key={k.label} type="button" className="helper-key" onClick={() => insertAtCursor(k.insert)}>
               {k.label}
             </button>
@@ -152,6 +168,7 @@ export function Solver() {
                     <MathView tex={s.tex} block />
                   </div>
                   <p className="step__note">{s.note}</p>
+                  {s.figure && <StepFigure figure={s.figure} />}
                 </div>
               </li>
             ))}
@@ -159,7 +176,14 @@ export function Solver() {
 
           <div className="answer">
             <div className="answer__label">Javob</div>
-            <MathView tex={solution.answerTex} block />
+            {solution.kind === 'inequality' ? (
+              // Tengsizlik javobi uzun bo'lishi mumkin — qator ∪ belgisidan keyin o'raladi
+              <div className="answer__wrap">
+                <MathView tex={solution.answerTex} />
+              </div>
+            ) : (
+              <MathView tex={solution.answerTex} block />
+            )}
             {solution.extra && <div className="answer__extra">{solution.extra}</div>}
           </div>
         </section>
@@ -174,6 +198,10 @@ export function Solver() {
             </li>
             <li>
               Kvadrat: <code>x^2 − 5x + 6 = 0</code> (yoki <code>x²</code>)
+            </li>
+            <li>
+              Tengsizlik: <code>x^2 − 5x + 6 &gt; 0</code>, <code>−2x + 6 &lt; 0</code>, <code>x^2 ≤ 4</code> (≥ uchun{' '}
+              <code>&gt;=</code>, ≤ uchun <code>&lt;=</code> yozish ham mumkin)
             </li>
             <li>
               Ildiz: <code>√72</code>, <code>3√50</code>, <code>sqrt(18)</code>

@@ -11,6 +11,8 @@ npm run dev      # so'ng brauzerda http://localhost:5173 ni oching
 
 `npm run build` — tekshiruv va `dist/` papkaga tayyor build (keyinchalik Capacitor shu papkadan foydalanadi).
 
+`npm run check` — tengsizlik yechuvchisi sinovlari (`scripts/check-inequalities.ts`). Har bir javob kutilgan matn bilan aynan solishtiriladi va sinov nuqtalarida tekshiriladi; xato bo'lsa buyruq muvaffaqiyatsiz tugaydi.
+
 ## Tuzilma
 
 Pastki menyu: **Fanlar**, **Kalkulyator**, **Grafik**. Fanlar → fan (Algebra, Geometriya, Fizika) → boblar → mavzu.
@@ -46,5 +48,8 @@ Faqat `src/content/<fan>.ts` faylidagi kerakli bobga yozuv qo'shing — kod o'zg
   formulas: ['pythagoras'],     // ixtiyoriy: features/formulas/data.ts dagi id lar
   theory: ['Xatboshi...'],      // ixtiyoriy
   examples: [{ problem: '...', answer: '...' }], // ixtiyoriy
+  theoryTable: { head: [...], rows: [[...]] },    // ixtiyoriy: nazariya ostidagi jadval
+  sources: [{ title: '...', url: 'https://...' }], // ixtiyoriy: sahifa pastidagi "Manbalar"
+  verified: true,               // darslik bilan tekshirilgach; yo'q/false bo'lsa ogohlantirish chiqadi
 }
 ```

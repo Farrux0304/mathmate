@@ -22,6 +22,37 @@ export const algebra: Subject = {
           kind: 'topic',
           tools: ['solver', 'graph'],
           formulas: ['quadratic-roots'],
+          verified: false,
+          theory: [
+            'Kvadrat tengsizlik deb ax² + bx + c > 0 ko‘rinishdagi tengsizlikka aytiladi (a ≠ 0). > o‘rniga <, ≥ yoki ≤ ham bo‘lishi mumkin.',
+            'Uni parabola yordamida tushunish oson. y = ax² + bx + c ning grafigi parabola. «> 0» parabola x o‘qidan yuqorida turgan x larni, «< 0» esa pastda turgan x larni so‘raydi.',
+            'Yechish tartibi: ① hamma hadlarni chapga o‘tkazib, o‘ng tomonni 0 qil; ② a manfiy bo‘lsa, ikki tomonni −1 ga ko‘paytir va tengsizlik belgisini teskarisiga almashtir; ③ ax² + bx + c = 0 tenglamaning ildizlarini top; ④ ildizlarni son o‘qiga qo‘y; ⑤ parabolaning shoxlari yuqoriga qaraganda ildizlardan tashqarida ifoda musbat, ichida manfiy bo‘lishini ishlat; ⑥ javobni yoz: < yoki > bo‘lsa chegara nuqtalar kiritilmaydi (yumaloq qavs), ≤ yoki ≥ bo‘lsa kiritiladi (kvadrat qavs).',
+            'Eng ko‘p uchraydigan xato: manfiy songa ko‘paytirganda tengsizlik belgisini o‘zgartirishni unutish.',
+          ],
+          theoryTable: {
+            caption: 'Holatlar jadvali (a > 0 uchun)',
+            head: ['Diskriminant', 'ax² + bx + c > 0', 'ax² + bx + c < 0'],
+            rows: [
+              ['D > 0', 'x < x₁ yoki x > x₂', 'x₁ < x < x₂'],
+              ['D = 0', 'x ≠ x₁', 'yechim yo‘q'],
+              ['D < 0', 'barcha haqiqiy sonlar', 'yechim yo‘q'],
+            ],
+          },
+          examples: [
+            { problem: 'x² − 5x + 6 > 0', answer: '(−∞; 2) ∪ (3; +∞)' },
+            { problem: 'x² − 4x − 5 ≤ 0', answer: '[−1; 5]' },
+            { problem: '−x² + 2x + 8 ≥ 0', answer: '[−2; 4]' },
+            { problem: 'x² + 2x + 5 > 0', answer: 'barcha haqiqiy sonlar' },
+            { problem: 'x² − 6x + 9 ≤ 0', answer: 'x = 3' },
+            { problem: 'x² + 1 < 0', answer: 'yechim yo‘q' },
+          ],
+          sources: [
+            {
+              title: 'OpenStax Intermediate Algebra 2e, 9.8 Solve Quadratic Inequalities',
+              url: 'https://openstax.org/books/intermediate-algebra-2e/pages/9-8-solve-quadratic-inequalities',
+              note: 'Matn bizning o‘z so‘zlarimiz bilan yozilgan, manbadan ko‘chirilmagan.',
+            },
+          ],
         },
         { id: 'trigonometrik-ayniyatlar', title: 'Trigonometrik ayniyatlar', kind: 'topic' },
         { id: 'progressiyalar', title: 'Arifmetik va geometrik progressiyalar', kind: 'topic' },

@@ -7,7 +7,8 @@
     "dev": "vite",
     "build": "tsc --noEmit && vite build",
     "preview": "vite preview",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "check": "rolldown scripts/check-inequalities.ts --file node_modules/.cache/mathmate/check-inequalities.mjs --format esm --platform node --log-level warn && node node_modules/.cache/mathmate/check-inequalities.mjs"
   },
   "dependencies": {
     "katex": "^0.19.1",

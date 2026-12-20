@@ -1,4 +1,5 @@
 import { parseEquation } from './parser';
+import { looksLikeInequality, solveInequality } from './solvers/inequality';
 import { solveLinear } from './solvers/linear';
 import { solveQuadratic } from './solvers/quadratic';
 import { looksLikeSqrt, simplifySqrt } from './solvers/sqrtSimplify';
@@ -10,12 +11,14 @@ export const MODE_LABELS: Record<SolveMode, string> = {
   auto: 'Avto',
   linear: 'Chiziqli',
   quadratic: 'Kvadrat',
+  inequality: 'Tengsizlik',
   sqrt: '√ ildiz',
 };
 
 export const EXAMPLES: Record<ProblemKind, string[]> = {
   linear: ['3x + 5 = 20', '2(x - 3) = x + 4', 'x/2 + 1 = 4'],
   quadratic: ['x^2 - 5x + 6 = 0', '2x^2 + 3x - 2 = 0', 'x^2 + 4x + 13 = 0', 'x^2 - 2x - 1 = 0'],
+  inequality: ['x^2 - 5x + 6 > 0', 'x^2 - 4x - 5 <= 0', '-x^2 + 2x + 8 >= 0', 'x^2 - 2x - 1 > 0', '-2x + 6 < 0'],
   sqrt: ['√72', '3√50', '√180'],
 };
 
@@ -29,6 +32,17 @@ export function solve(input: string, mode: SolveMode = 'auto'): Solution {
 
   if (mode === 'sqrt' || (mode === 'auto' && looksLikeSqrt(text))) {
     return simplifySqrt(text);
+  }
+
+  const isInequality = looksLikeInequality(text);
+  if (mode === 'inequality' || (mode === 'auto' && isInequality)) {
+    if (!isInequality) {
+      throw new SolveError('Tengsizlik belgisi topilmadi. >, <, ≥ yoki ≤ belgisidan foydalaning. Masalan: x^2 − 4 > 0');
+    }
+    return solveInequality(text);
+  }
+  if (isInequality) {
+    throw new SolveError('Bu tengsizlik. “Tengsizlik” yoki “Avto” rejimini tanlang.');
   }
 
   if (!text.includes('=')) {

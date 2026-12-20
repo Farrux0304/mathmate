@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { LeafIcon } from '../../components/icons';
+import { ExternalLinkIcon, InfoIcon, LeafIcon } from '../../components/icons';
 import { MathView } from '../../components/MathView';
 import { KIND_LABELS, type Chapter, type Subject, type Topic } from '../../content';
 import { FORMULAS } from '../formulas/data';
@@ -28,6 +28,11 @@ export function TopicPage({ subject, chapter, topic }: TopicPageProps) {
     examples.length === 0 && 'misollar',
   ].filter(Boolean) as string[];
 
+  const sources = topic.sources ?? [];
+  // Darslik bilan tekshirilmaganlik ogohlantirishi faqat o'quv mazmuni bor mavzularda chiqadi
+  const hasContent = theory.length > 0 || formulas.length > 0 || examples.length > 0;
+  const showUnverified = hasContent && !topic.verified;
+
   const KindIcon = KIND_ICONS[topic.kind];
   const { label, name } = splitChapterTitle(chapter.title);
 
@@ -46,6 +51,13 @@ export function TopicPage({ subject, chapter, topic }: TopicPageProps) {
         )}
       </header>
 
+      {showUnverified && (
+        <div className="notice" role="note">
+          <InfoIcon className="notice__icon" />
+          <span>Bu mavzu hali darslik bilan tekshirilmagan</span>
+        </div>
+      )}
+
       {theory.length > 0 && (
         <section className="block">
           <h2 className="block__title">Nazariya</h2>
@@ -55,6 +67,37 @@ export function TopicPage({ subject, chapter, topic }: TopicPageProps) {
                 {p}
               </p>
             ))}
+            {topic.theoryTable && (
+              <div className="table-wrap">
+                <table className="theory-table">
+                  {topic.theoryTable.caption && <caption>{topic.theoryTable.caption}</caption>}
+                  <thead>
+                    <tr>
+                      {topic.theoryTable.head.map((h) => (
+                        <th key={h} scope="col">
+                          {h}
+                        </th>
+                      ))}
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {topic.theoryTable.rows.map((row, i) => (
+                      <tr key={i}>
+                        {row.map((cell, j) =>
+                          j === 0 ? (
+                            <th key={j} scope="row">
+                              {cell}
+                            </th>
+                          ) : (
+                            <td key={j}>{cell}</td>
+                          ),
+                        )}
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            )}
           </div>
         </section>
       )}
@@ -118,6 +161,23 @@ export function TopicPage({ subject, chapter, topic }: TopicPageProps) {
             {activeTool && ' Hozircha yuqoridagi hisoblagichdan foydalanishingiz mumkin.'}
           </p>
         </div>
+      )}
+
+      {sources.length > 0 && (
+        <section className="block sources">
+          <h2 className="block__title">Manbalar</h2>
+          <ul className="sources__list">
+            {sources.map((src) => (
+              <li key={src.url} className="sources__item">
+                <a href={src.url} target="_blank" rel="noopener noreferrer" className="sources__link">
+                  <span>{src.title}</span>
+                  <ExternalLinkIcon className="sources__icon" />
+                </a>
+                {src.note && <p className="sources__note">{src.note}</p>}
+              </li>
+            ))}
+          </ul>
+        </section>
       )}
     </div>
   );

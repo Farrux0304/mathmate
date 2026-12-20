@@ -1796,3 +1796,194 @@ code {
     transition-duration: 0.01ms !important;
   }
 }
+
+/* ============ Yechuvchi: rejimlar va chizmalar ============ */
+.seg--wrap {
+  flex-wrap: wrap;
+}
+.seg--wrap button {
+  flex: 1 1 auto;
+  padding: 8px 10px;
+}
+
+.step__figure {
+  margin-top: 10px;
+  padding: 8px 6px 4px;
+  border-radius: var(--radius-sm);
+  background: var(--surface-2);
+}
+.fig {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-width: 420px;
+  margin: 0 auto;
+  overflow: visible;
+}
+.fig-axis {
+  stroke: var(--text-2);
+  stroke-width: 1.6;
+}
+.fig-arrow {
+  fill: var(--text-2);
+}
+.fig-var {
+  fill: var(--text-2);
+  font-size: 13px;
+  font-style: italic;
+}
+.fig-shade {
+  fill: var(--accent);
+  opacity: 0.16;
+}
+.fig-solution {
+  stroke: var(--accent);
+  stroke-width: 4;
+  stroke-linecap: round;
+}
+.fig-solution--axis {
+  stroke-width: 5;
+}
+.fig-sign {
+  fill: var(--text-2);
+  font-size: 17px;
+  font-weight: 700;
+}
+.fig-sign.is-on {
+  fill: var(--accent);
+}
+.fig-label {
+  fill: var(--text);
+  font-size: 13px;
+  font-weight: 600;
+}
+.fig-dot {
+  stroke: var(--accent);
+  stroke-width: 2.2;
+}
+.fig-dot--closed {
+  fill: var(--accent);
+}
+.fig-dot--open {
+  fill: var(--surface-2);
+}
+.fig-curve {
+  fill: none;
+  stroke: var(--plot-1);
+  stroke-width: 2.6;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+}
+
+/* ============ Mavzu: ogohlantirish, jadval, manbalar ============ */
+.notice {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: -8px;
+  padding: 12px 16px;
+  border-radius: 16px;
+  background: var(--accent-soft);
+  color: var(--text);
+  font-size: 0.9rem;
+  line-height: 1.4;
+}
+.notice__icon {
+  flex-shrink: 0;
+  width: 20px;
+  height: 20px;
+  color: var(--accent);
+}
+
+.table-wrap {
+  margin-top: 16px;
+  overflow-x: auto;
+}
+.theory-table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  font-size: 0.9rem;
+  line-height: 1.4;
+}
+.theory-table caption {
+  margin-bottom: 8px;
+  text-align: left;
+  font-weight: 700;
+  color: var(--subj-ink);
+}
+.theory-table th,
+.theory-table td {
+  padding: 9px 10px;
+  text-align: left;
+  vertical-align: top;
+  border-bottom: 1px solid var(--border);
+}
+.theory-table thead th {
+  background: var(--subj-soft);
+  font-weight: 700;
+  font-size: 0.82rem;
+}
+.theory-table thead th:first-child {
+  border-top-left-radius: 12px;
+}
+.theory-table thead th:last-child {
+  border-top-right-radius: 12px;
+}
+.theory-table tbody th {
+  font-weight: 700;
+  white-space: nowrap;
+  color: var(--subj-ink);
+}
+.theory-table tbody tr:last-child th,
+.theory-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.sources__list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.sources__item {
+  padding: 14px 16px;
+  border-radius: 16px;
+  background: var(--surface-2);
+}
+.sources__link {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  color: var(--text);
+  font-weight: 600;
+  line-height: 1.4;
+  text-decoration: none;
+}
+.sources__link:hover span {
+  text-decoration: underline;
+}
+.sources__icon {
+  flex-shrink: 0;
+  width: 16px;
+  height: 16px;
+  margin-top: 3px;
+  color: var(--subj-ink);
+}
+.sources__note {
+  margin: 6px 0 0;
+  color: var(--text-2);
+  font-size: 0.85rem;
+}
+
+/* Tengsizlik javobi: uzun bo'lsa ∪ belgisidan keyin yangi qatorga o'tadi */
+.answer__wrap {
+  padding: 4px 0 2px;
+  font-size: 1.12rem;
+  line-height: 1.9;
+}
+.answer__wrap .katex {
+  white-space: normal;
+}

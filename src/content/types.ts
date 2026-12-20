@@ -24,6 +24,21 @@ export interface Example {
   tex?: boolean;
 }
 
+/** Jadval: sarlavha qatori va satrlar (oddiy matn) */
+export interface Table {
+  caption?: string;
+  head: string[];
+  rows: string[][];
+}
+
+/** Manba: nomi va havolasi */
+export interface Source {
+  title: string;
+  url: string;
+  /** Qo'shimcha izoh (masalan, matn qanday tayyorlangani) */
+  note?: string;
+}
+
 export interface Topic {
   /** Fan ichida takrorlanmas identifikator */
   id: string;
@@ -37,7 +52,13 @@ export interface Topic {
   formulas?: string[];
   /** Nazariya: har bir element — alohida xatboshi */
   theory?: string[];
+  /** Nazariyadan keyin ko'rsatiladigan jadval (masalan, holatlar jadvali) */
+  theoryTable?: Table;
   examples?: Example[];
+  /** Mazmun darslik bilan tekshirilganmi. Yo'q yoki false — sahifada ogohlantirish chiqadi. */
+  verified?: boolean;
+  /** Mavzu sahifasining pastida "Manbalar" bo'limida ko'rsatiladi */
+  sources?: Source[];
 }
 
 export interface Chapter {
