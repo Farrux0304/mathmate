@@ -119,7 +119,7 @@ function Parabola({ fig }: { fig: ParabolaFigure }) {
       className="fig"
       viewBox={`0 0 ${W + 16} 160`}
       role="img"
-      aria-label={`Parabola sxemasi: shoxlari ${fig.up ? 'yuqoriga' : 'pastga'}, x o‘qi bilan umumiy nuqtalar: ${
+      aria-label={`Parabola sxemasi: tarmoqlari ${fig.up ? 'yuqoriga' : 'pastga'}, x o‘qi bilan umumiy nuqtalar: ${
         fig.points.map((p) => p.label).join(', ') || 'yo‘q'
       }.`}
     >

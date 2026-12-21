@@ -20,11 +20,11 @@ export interface NumberLineFigure {
   shaded: boolean[];
 }
 
-/** Parabola sxemasi: shoxlari yo'nalishi, x o'qi bilan kesishish nuqtalari va yechim oraliqlari */
+/** Parabola sxemasi: tarmoqlari yo'nalishi, x o'qi bilan kesishish nuqtalari va yechim oraliqlari */
 export interface ParabolaFigure {
   type: 'parabola';
   variable: string;
-  /** true — shoxlari yuqoriga (a > 0) */
+  /** true — tarmoqlari yuqoriga (a > 0) */
   up: boolean;
   /** 0, 1 (urinish) yoki 2 ta nuqta */
   points: FigurePoint[];
@@ -58,7 +58,7 @@ export interface Bound {
   closed: boolean;
 }
 
-/** Sonlar oralig'i; from/to = null — cheksizlik (−∞ / +∞) */
+/** Sonlar oralig'i; from/to = null — cheksizlik (−∞ / ∞) */
 export interface Interval {
   from: Bound | null;
   to: Bound | null;
@@ -75,7 +75,7 @@ export interface Solution {
   answerTex: string;
   /** Qo'shimcha izoh (masalan, taxminiy qiymat yoki tekshiruv) */
   extra?: string;
-  /** Tengsizlik javobi oddiy matnda: "(−∞; 2) ∪ (3; +∞)", "barcha haqiqiy sonlar" */
+  /** Tengsizlik javobi oddiy matnda: "(−∞; 2) ∪ (3; ∞)", "barcha haqiqiy sonlar" */
   answerText?: string;
   /** Tengsizlik yechimlar to'plami (o'sish tartibidagi oraliqlar; bo'sh — yechim yo'q) */
   set?: Interval[];

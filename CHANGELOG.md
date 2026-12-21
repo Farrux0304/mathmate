@@ -1,5 +1,9 @@
 # O'zgarishlar
 
+## 0.7.1
+
+- Kvadrat funksiya mavzusi qo'shildi, kvadrat tengsizlik darslik atamalariga moslandi, ∞ yozuvi birxillashtirildi.
+
 ## 0.7.0
 
 - **Asosiy bo'limlar:** Fanlar, ilmiy kalkulyator va funksiya grafigi. To'liq oflayn ishlaydi, yorug' va qorong'i rejim bor.

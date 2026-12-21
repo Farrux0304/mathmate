@@ -149,7 +149,7 @@ function buildSet(points: Surd[], signs: number[], op: Op): Interval[] {
   return out;
 }
 
-/** Javob oddiy matnda: (−∞; 2) ∪ (3; +∞), [−1; 5], x = 3, x ≠ 3, barcha haqiqiy sonlar, yechim yo'q */
+/** Javob oddiy matnda: (−∞; 2) ∪ (3; ∞), [−1; 5], x = 3, x ≠ 3, barcha haqiqiy sonlar, yechim yo'q */
 export function formatSetPlain(set: Interval[], v: string): string {
   if (set.length === 0) return 'yechim yo\'q';
   const [first, second] = set;
@@ -161,7 +161,7 @@ export function formatSetPlain(set: Interval[], v: string): string {
   return set
     .map((iv) => {
       const a = iv.from ? `${iv.from.closed ? '[' : '('}${iv.from.plain}` : '(−∞';
-      const b = iv.to ? `${iv.to.plain}${iv.to.closed ? ']' : ')'}` : '+∞)';
+      const b = iv.to ? `${iv.to.plain}${iv.to.closed ? ']' : ')'}` : '∞)';
       return `${a}; ${b}`;
     })
     .join(' ∪ ');
@@ -178,7 +178,7 @@ function formatSetTex(set: Interval[], v: string): string {
   }
   const parts = set.map((iv) => {
     const a = iv.from ? `${iv.from.closed ? '[' : '('}${iv.from.tex}` : '(-\\infty';
-    const b = iv.to ? `${iv.to.tex}${iv.to.closed ? ']' : ')'}` : '+\\infty)';
+    const b = iv.to ? `${iv.to.tex}${iv.to.closed ? ']' : ')'}` : '\\infty)';
     return `${a};\\; ${b}`;
   });
   return `${v} \\in ${parts.join(' \\cup ')}`;
@@ -448,7 +448,7 @@ function solveQuadraticInequality(ineq: ParsedInequality): Solution {
         : 'x o‘qini kesmaydi.';
   steps.push({
     tex: `y = ${originalTex}`,
-    note: `Parabola shoxlari ${originalUp ? 'yuqoriga (a > 0)' : 'pastga (a < 0)'} qaragan va ${crossNote} Bizga parabola x o‘qidan ${
+    note: `Parabola tarmoqlari ${originalUp ? 'yuqoriga (a > 0)' : 'pastga (a < 0)'} qaragan va ${crossNote} Bizga parabola x o‘qidan ${
       holds(originalOp, 1) ? 'yuqorida' : 'pastda'
     }${isStrict(originalOp) ? '' : ' yoki o‘qda'} turgan ${v} lar kerak — ular x o‘qida bo‘yalgan.${
       flipped ? ' (−1 ga ko‘paytirgandan keyingi parabola teskari bo‘lsa ham, javob bir xil chiqadi.)' : ''
