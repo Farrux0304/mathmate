@@ -19,10 +19,12 @@ export interface TabDef {
   Icon: ComponentType<SVGProps<SVGSVGElement>>;
   /** Fanlar bo'limi o'z navigatsiyasi bilan App.tsx da chiziladi */
   Component?: ComponentType;
+  /** true — bo'lim ekranga to'liq sig'adi, sahifa scroll bo'lmaydi */
+  fitScreen?: boolean;
 }
 
 export const TABS: TabDef[] = [
   { id: 'subjects', label: 'Fanlar', title: 'Fanlar', Icon: BookIcon },
-  { id: 'calculator', label: 'Kalkulyator', title: 'Ilmiy kalkulyator', Icon: CalculatorIcon, Component: Calculator },
+  { id: 'calculator', label: 'Kalkulyator', title: 'Ilmiy kalkulyator', Icon: CalculatorIcon, Component: Calculator, fitScreen: true },
   { id: 'graph', label: 'Grafik', title: 'Funksiya grafigi', Icon: GraphIcon, Component: Graph },
 ];

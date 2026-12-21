@@ -19,6 +19,10 @@ Kerak: Android Studio (ichidagi Java 21 va Android SDK yetarli). `npm run androi
 Faqat Android loyihasini yangilash: `npm run android:sync`. Java/SDK topilmasa, `JAVA_HOME` va `ANDROID_HOME` ni ko'rsating (skript: `scripts/android-apk.mjs`).
 APK ni telefonga o'tkazib o'rnating (sozlamalarda "noma'lum manbalardan o'rnatish"ga ruxsat bering). `appId` (`uz.mathmate.app`) vaqtincha — `capacitor.config.ts` da.
 
+## Versiya
+
+Versiya faqat `package.json` dagi `version` da yoziladi (`npm version 0.7.1 --no-git-tag-version`). Ilovadagi "Versiya …" yozuvi, Android `versionName` va `versionCode` (major·10000 + minor·100 + patch) shundan olinadi. O'zgarishlar ro'yxati: `CHANGELOG.md`.
+
 ## Tuzilma
 
 Pastki menyu: **Fanlar**, **Kalkulyator**, **Grafik**. Fanlar → fan (Algebra, Geometriya, Fizika) → boblar → mavzu.

@@ -47,7 +47,7 @@ export default function App() {
   const ActiveComponent = active.Component;
 
   return (
-    <div className="app">
+    <div className={`app${active.fitScreen ? ' app--fit' : ''}`}>
       <Header
         title={inSubjects ? screenTitle(screen) : active.title}
         theme={theme}

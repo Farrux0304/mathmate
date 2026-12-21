@@ -1,7 +1,8 @@
-import { useCallback, useEffect, useMemo, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { MathView } from '../../components/MathView';
 import { HistoryIcon, TrashIcon } from '../../components/icons';
 import { useLocalStorage } from '../../hooks/useLocalStorage';
+import { useTextZoom } from '../../hooks/useTextZoom';
 import { evaluate, exprToTex, tokenize, type AngleMode } from './engine';
 import { KEYBOARD_MAP, MAIN_KEYS, SCIENTIFIC_KEYS, type KeyDef } from './keys';
 import { HISTORY_KEY, pushHistory, type HistoryItem } from './history';
@@ -15,6 +16,11 @@ export function Calculator() {
   const [asFraction, setAsFraction] = useLocalStorage<boolean>('mathmate.calc.fraction', false);
   const [history, setHistory] = useLocalStorage<HistoryItem[]>(HISTORY_KEY, []);
   const [showHistory, setShowHistory] = useState(false);
+  /** Juda past ekranda qo'shimcha tugmalar (sin, cos, …) yig'iladi — shu holat ularni ochadi */
+  const [showSci, setShowSci] = useState(false);
+
+  const rootRef = useRef<HTMLDivElement>(null);
+  useTextZoom(rootRef);
 
   const expr = tokens.join('');
   const exprTex = useMemo(() => exprToTex(expr), [expr]);
@@ -146,125 +152,143 @@ export function Calculator() {
         : null;
 
   return (
-    <div className="calc">
-      <section className="calc-display card" aria-live="polite">
-        <div className="calc-display__top">
-          <div className="seg" role="group" aria-label="Burchak o‘lchovi">
+    <div className="calc" ref={rootRef}>
+      <div className={`calc__body${showSci ? ' is-sci-open' : ''}`}>
+        <section className="calc-display card" aria-live="polite">
+          <div className="calc-display__top">
+            <div className="seg" role="group" aria-label="Burchak o‘lchovi">
+              <button
+                type="button"
+                className={mode === 'deg' ? 'is-active' : ''}
+                onClick={() => setMode('deg')}
+              >
+                DEG
+              </button>
+              <button
+                type="button"
+                className={mode === 'rad' ? 'is-active' : ''}
+                onClick={() => setMode('rad')}
+              >
+                RAD
+              </button>
+            </div>
+            <span className="chip">{asFraction ? 'Kasr' : 'O‘nli'}</span>
             <button
               type="button"
-              className={mode === 'deg' ? 'is-active' : ''}
-              onClick={() => setMode('deg')}
+              className={`calc-sci-toggle${showSci ? ' is-active' : ''}`}
+              aria-pressed={showSci}
+              aria-label="Qo‘shimcha tugmalar (sin, cos, log…)"
+              onClick={() => {
+                setShowSci((s) => !s);
+                setShowHistory(false);
+              }}
             >
-              DEG
+              {showSci ? '123' : 'f(x)'}
             </button>
             <button
               type="button"
-              className={mode === 'rad' ? 'is-active' : ''}
-              onClick={() => setMode('rad')}
+              className={`icon-btn icon-btn--sm${showHistory ? ' is-active' : ''}`}
+              onClick={() => setShowHistory((s) => !s)}
+              aria-label="Hisoblar tarixi"
+              title="Tarix"
             >
-              RAD
+              <HistoryIcon />
             </button>
           </div>
-          <span className="chip">{asFraction ? 'Kasr' : 'O‘nli'}</span>
-          <button
-            type="button"
-            className={`icon-btn icon-btn--sm${showHistory ? ' is-active' : ''}`}
-            onClick={() => setShowHistory((s) => !s)}
-            aria-label="Hisoblar tarixi"
-            title="Tarix"
-          >
-            <HistoryIcon />
-          </button>
-        </div>
 
-        <div className="calc-display__expr">
-          {expr ? (
-            exprTex ? (
-              <MathView tex={exprTex} />
+          <div className={`calc-display__expr${exprTex?.includes('frac') ? ' is-tall' : ''}`}>
+            {expr ? (
+              exprTex ? (
+                <MathView tex={exprTex} />
+              ) : (
+                <span className="mono">{expr}</span>
+              )
             ) : (
-              <span className="mono">{expr}</span>
-            )
-          ) : (
-            <span className="muted">0</span>
-          )}
-        </div>
-
-        <div className="calc-display__result">
-          {error ? (
-            <span className="error-text">{error}</span>
-          ) : result ? (
-            <>
-              <span className="calc-display__eq">=</span>
-              <MathView tex={result.tex} />
-            </>
-          ) : preview ? (
-            <span className="muted">
-              = <MathView tex={preview.tex} />
-            </span>
-          ) : (
-            <span>&nbsp;</span>
-          )}
-        </div>
-        {hint && <div className="calc-display__hint">{hint}</div>}
-      </section>
-
-      {showHistory ? (
-        <section className="card history">
-          <div className="history__head">
-            <h2 className="section-title">Oxirgi hisoblar</h2>
-            {history.length > 0 && (
-              <button type="button" className="text-btn" onClick={() => setHistory([])}>
-                <TrashIcon width={16} height={16} /> Tozalash
-              </button>
+              <span className="muted">0</span>
             )}
           </div>
-          {history.length === 0 ? (
-            <p className="muted">Hali hisob-kitob yo‘q.</p>
-          ) : (
-            <ul className="history__list">
-              {history.map((h) => (
-                <li key={h.id}>
-                  <button type="button" className="history__item" onClick={() => loadHistoryItem(h)}>
-                    <MathView tex={h.exprTex} />
-                    <span className="history__res">
-                      = <MathView tex={h.resultTex} />
-                    </span>
-                  </button>
-                </li>
+
+          <div className={`calc-display__result${(result ?? preview)?.tex.includes('frac') ? ' is-tall' : ''}`}>
+            {error ? (
+              <span className="error-text">{error}</span>
+            ) : result ? (
+              <>
+                <span className="calc-display__eq">=</span>
+                <MathView tex={result.tex} />
+              </>
+            ) : preview ? (
+              <span className="muted">
+                = <MathView tex={preview.tex} />
+              </span>
+            ) : hint ? (
+              <span className="calc-display__hint">{hint}</span>
+            ) : (
+              <span>&nbsp;</span>
+            )}
+          </div>
+        </section>
+
+        {showHistory ? (
+          <section className="card history">
+            <div className="history__head">
+              <h2 className="section-title">Oxirgi hisoblar</h2>
+              {history.length > 0 && (
+                <button type="button" className="text-btn" onClick={() => setHistory([])}>
+                  <TrashIcon width={16} height={16} /> Tozalash
+                </button>
+              )}
+            </div>
+            {history.length === 0 ? (
+              <p className="muted">Hali hisob-kitob yo‘q.</p>
+            ) : (
+              <ul className="history__list">
+                {history.map((h) => (
+                  <li key={h.id}>
+                    <button type="button" className="history__item" onClick={() => loadHistoryItem(h)}>
+                      <MathView tex={h.exprTex} />
+                      <span className="history__res">
+                        = <MathView tex={h.resultTex} />
+                      </span>
+                    </button>
+                  </li>
+                ))}
+              </ul>
+            )}
+          </section>
+        ) : (
+          <section className="keypad" aria-label="Kalkulyator tugmalari">
+            <div className="keypad__grid keypad__grid--sci">
+              {SCIENTIFIC_KEYS.map((k) => (
+                <button
+                  key={k.label}
+                  type="button"
+                  className={`key key--${k.variant ?? 'num'}${k.action === 'fraction' && asFraction ? ' is-on' : ''}`}
+                  aria-label={k.aria ?? k.label}
+                  onClick={() => {
+                    press(k);
+                    setShowSci(false);
+                  }}
+                >
+                  <span className="key__label">{k.label}</span>
+                </button>
               ))}
-            </ul>
-          )}
-        </section>
-      ) : (
-        <section className="keypad" aria-label="Kalkulyator tugmalari">
-          <div className="keypad__grid keypad__grid--sci">
-            {SCIENTIFIC_KEYS.map((k) => (
-              <button
-                key={k.label}
-                type="button"
-                className={`key key--${k.variant ?? 'num'}${k.action === 'fraction' && asFraction ? ' is-on' : ''}`}
-                aria-label={k.aria ?? k.label}
-                onClick={() => press(k)}
-              >
-                {k.label}
-              </button>
-            ))}
-          </div>
-          <div className="keypad__grid keypad__grid--main">
-            {MAIN_KEYS.map((k) => (
-              <button
-                key={k.label}
-                type="button"
-                className={`key key--${k.variant ?? 'num'}${k.wide ? ' key--wide' : ''}`}
-                aria-label={k.aria ?? k.label}
-                onClick={() => press(k)}
-              >
-                {k.label}
-              </button>
-            ))}
-          </div>
-        </section>
-      )}
+            </div>
+            <div className="keypad__grid keypad__grid--main">
+              {MAIN_KEYS.map((k) => (
+                <button
+                  key={k.label}
+                  type="button"
+                  className={`key key--${k.variant ?? 'num'}${k.wide ? ' key--wide' : ''}`}
+                  aria-label={k.aria ?? k.label}
+                  onClick={() => press(k)}
+                >
+                  <span className="key__label">{k.label}</span>
+                </button>
+              ))}
+            </div>
+          </section>
+        )}
+      </div>
     </div>
   );
 }

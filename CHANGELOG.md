@@ -1,0 +1,9 @@
+# O'zgarishlar
+
+## 0.7.0
+
+- **Asosiy bo'limlar:** Fanlar, ilmiy kalkulyator va funksiya grafigi. To'liq oflayn ishlaydi, yorug' va qorong'i rejim bor.
+- **Tuzilma:** Fan → Bob → Mavzu (Algebra, Geometriya, Fizika). Yechuvchi, shakllar va fizika hisoblagichlari mavzular ichidan ochiladi.
+- **Tengsizlik yechuvchi:** chiziqli va kvadrat tengsizliklar qadamma-qadam, aniq ildizlar, son o'qi va parabola sxemasi bilan. "Kvadrat tengsizlik" mavzusi to'ldirildi.
+- **Android:** Capacitor asosida sinov (debug) APK, "orqaga" tugmasi va status bar moslashuvi.
+- **Kalkulyator:** telefon ekraniga scrollsiz sig'adi, tugmalar bo'sh joyga qarab moslashadi, yotiq holat uchun ikki ustunli ko'rinish.

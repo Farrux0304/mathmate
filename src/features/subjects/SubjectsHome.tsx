@@ -1,3 +1,4 @@
+import { version } from '../../../package.json';
 import { BookIcon, ChevronRightIcon } from '../../components/icons';
 import { countTopics, SUBJECTS, type SubjectId } from '../../content';
 import { SUBJECT_ICONS } from './meta';
@@ -37,6 +38,8 @@ export function SubjectsHome({ onOpenSubject, onOpenFormulas }: SubjectsHomeProp
         <span>Barcha formulalar</span>
         <ChevronRightIcon className="soft-link__chevron" />
       </button>
+
+      <p className="app-version">Versiya {version}</p>
     </div>
   );
 }
