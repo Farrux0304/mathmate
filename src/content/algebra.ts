@@ -14,7 +14,6 @@ export const algebraTopics: Topic[] = [
       'kasrlarni qo‘shish', 'kasrlarni ayirish', 'kasrlarni ko‘paytirish', 'kasrlarni bo‘lish',
       'aralash son', 'noto‘g‘ri kasr', 'to‘g‘ri kasr', 'o‘nli kasr', 'kasrni o‘nli kasrga aylantirish',
     ],
-    tools: ['solver'],
     formulas: ['frac-basic', 'frac-add', 'frac-muldiv'],
     verified: true,
     theory: [
@@ -57,13 +56,12 @@ export const algebraTopics: Topic[] = [
       'foiz', 'protsent', 'foizni topish', 'chegirma', 'narx oshishi', 'nisbat', 'proporsiya',
       'ulush', 'to‘g‘ri proporsional', 'teskari proporsional', 'proporsiyani yechish', 'x topish',
     ],
-    tools: ['solver'],
     formulas: ['percent-of', 'percent-change', 'proportion'],
     verified: true,
     theory: [
       'Foiz — butunning yuzdan bir ulushi: 1% = 0,01. Sonning foizini topish uchun sonni foizning o‘nli ko‘rinishiga ko‘paytirasiz: 35% = 0,35.',
-      'Butun noma‘lum bo‘lsa, qismni foizning o‘nli ko‘rinishiga bo‘lasiz. Masalan, 20% oshgan narx 90 000 bo‘lsa, eski narx 90 000 : 1,2 = 75 000.',
-      'Ketma-ket o‘zgarishlarda foizlarni qo‘shib bo‘lmaydi, koeffitsientlar ko‘paytiriladi. 20% oshib, so‘ng 20% kamaysa: 1,2 · 0,8 = 0,96, ya‘ni 4% kamayadi.',
+      'Butun noma’lum bo‘lsa, qismni foizning o‘nli ko‘rinishiga bo‘lasiz. Masalan, 20% oshgan narx 90 000 bo‘lsa, eski narx 90 000 : 1,2 = 75 000.',
+      'Ketma-ket o‘zgarishlarda foizlarni qo‘shib bo‘lmaydi, koeffitsientlar ko‘paytiriladi. 20% oshib, so‘ng 20% kamaysa: 1,2 · 0,8 = 0,96, ya’ni 4% kamayadi.',
       'To‘g‘ri proporsionallikda bir kattalik necha marta ko‘paysa, ikkinchisi ham shuncha marta ko‘payadi. Teskari proporsionallikda esa ko‘paytma o‘zgarmaydi (ishchilar soni ko‘paysa, kunlar kamayadi).',
     ],
     theoryTable: {
@@ -80,10 +78,10 @@ export const algebraTopics: Topic[] = [
     },
     examples: [
       { problem: '240 ning 35% i necha bo‘ladi?', answer: '240 · 0,35 = 84' },
-      { problem: 'Narx 80 000 so‘mdan 60 000 so‘mga tushdi. Necha foizga arzonlashdi?', answer: '20 000 : 80 000 = 0,25, ya‘ni 25%' },
+      { problem: 'Narx 80 000 so‘mdan 60 000 so‘mga tushdi. Necha foizga arzonlashdi?', answer: '20 000 : 80 000 = 0,25, ya’ni 25%' },
       { problem: 'Narxi 20% oshgandan keyin 90 000 so‘m bo‘ldi. Dastlabki narx qancha?', answer: '90 000 : 1,2 = 75 000 so‘m' },
       { problem: 'x : 6 = 14 : 21', answer: 'x = 6 · 14 : 21 = 4' },
-      { problem: 'Narx avval 20% ga oshirildi, keyin 20% ga kamaytirildi. Umumiy o‘zgarish qancha?', answer: '1,2 · 0,8 = 0,96, ya‘ni 4% ga kamaydi' },
+      { problem: 'Narx avval 20% ga oshirildi, keyin 20% ga kamaytirildi. Umumiy o‘zgarish qancha?', answer: '1,2 · 0,8 = 0,96, ya’ni 4% ga kamaydi' },
       { problem: '5 ishchi ishni 12 kunda tugatadi. 8 ishchi necha kunda tugatadi?', answer: '5 · 12 : 8 = 7,5 kun (teskari proporsionallik)' },
     ],
   },
@@ -98,7 +96,6 @@ export const algebraTopics: Topic[] = [
       'tub ko‘paytuvchilarga ajratish', 'bo‘linish belgilari', 'juft', 'toq', 'bo‘luvchi', 'karrali',
       'evklid algoritmi',
     ],
-    tools: ['solver'],
     formulas: ['gcd-lcm'],
     verified: true,
     theory: [
@@ -142,7 +139,7 @@ export const algebraTopics: Topic[] = [
       'daraja', 'darajalar', 'ko‘rsatkich', 'asos', 'manfiy daraja', 'nol daraja', 'kasr ko‘rsatkich',
       'darajaga ko‘tarish', 'daraja xossalari', 'kvadrat', 'kub', 'darajalar jadvali',
     ],
-    tools: ['solver', 'graph'],
+    tools: ['graph'],
     formulas: ['pow-props', 'pow-special'],
     verified: true,
     theory: [
@@ -235,7 +232,6 @@ export const algebraTopics: Topic[] = [
       'kublar yig‘indisi', 'kublar ayirmasi', 'yig‘indining kubi', 'ayirmaning kubi',
       'to‘liq kvadrat ajratish', 'qavslarni ochish', 'paskal uchburchagi', 'binom',
     ],
-    tools: ['solver'],
     formulas: ['sum-square', 'diff-square', 'squares-diff', 'cube-expand', 'cubes-factor', 'trinomial-square'],
     verified: true,
     theory: [
@@ -274,7 +270,6 @@ export const algebraTopics: Topic[] = [
       'ko‘paytuvchilarga ajratish', 'umumiy ko‘paytuvchi', 'qavsdan chiqarish', 'guruhlash usuli',
       'kvadrat uchhadni ajratish', 'kasrni qisqartirish', 'algebraik kasr', 'soddalashtirish',
     ],
-    tools: ['solver'],
     formulas: ['squares-diff', 'cubes-factor', 'quad-factor'],
     verified: true,
     theory: [
@@ -312,16 +307,16 @@ export const algebraTopics: Topic[] = [
     category: 'tenglamalar',
     addedAt: '2026-12-24',
     keywords: [
-      'chiziqli tenglama', 'tenglama', 'tenglamani yechish', 'noma‘lum', 'ildiz', 'x topish',
+      'chiziqli tenglama', 'tenglama', 'tenglamani yechish', 'noma’lum', 'ildiz', 'x topish',
       'qavsli tenglama', 'kasrli tenglama', 'ildizi yo‘q', 'cheksiz ko‘p ildiz',
     ],
     tools: ['solver'],
     formulas: ['linear-eq'],
     verified: true,
     theory: [
-      'Tartib: ① qavslarni oching; ② kasr bo‘lsa, ikki tomonni umumiy maxrajga ko‘paytirib kasrdan qutuling; ③ noma‘lumli hadlarni bir tomonga, sonlarni ikkinchi tomonga o‘tkazing; ④ o‘xshash hadlarni ixchamlang; ⑤ x oldidagi koeffitsientga bo‘ling; ⑥ javobni tenglamaga qo‘yib tekshiring.',
+      'Tartib: ① qavslarni oching; ② kasr bo‘lsa, ikki tomonni umumiy maxrajga ko‘paytirib kasrdan qutuling; ③ noma’lumli hadlarni bir tomonga, sonlarni ikkinchi tomonga o‘tkazing; ④ o‘xshash hadlarni ixchamlang; ⑤ x oldidagi koeffitsientga bo‘ling; ⑥ javobni tenglamaga qo‘yib tekshiring.',
       'Hadni tenglikning narigi tomoniga o‘tkazganda uning ishorasi teskarisiga o‘zgaradi. Eng ko‘p xato ana shu yerda bo‘ladi.',
-      'Kasrli tenglamada maxrajda noma‘lum bo‘lsa, maxraj nolga aylanadigan qiymat ildiz bo‘la olmaydi.',
+      'Kasrli tenglamada maxrajda noma’lum bo‘lsa, maxraj nolga aylanadigan qiymat ildiz bo‘la olmaydi.',
     ],
     theoryTable: {
       caption: 'ax = b tenglamaning holatlari',
@@ -355,7 +350,7 @@ export const algebraTopics: Topic[] = [
     verified: true,
     theory: [
       'Chala tenglamalar: ax² + bx = 0 bo‘lsa x(ax + b) = 0, ildizlari 0 va −b/a. ax² + c = 0 bo‘lsa x² = −c/a: −c/a ≥ 0 bo‘lsa ikki ildiz (± ildiz), bo‘lmasa ildiz yo‘q.',
-      'To‘liq tenglamada diskriminant D = b² − 4ac hisoblanadi. Natijaga qarab ildizlar soni aniqlanadi (pastdagi jadval).',
+      'To‘liq tenglamada diskriminant D = b² − 4ac hisoblanadi. Natijaga qarab ildizlar soni aniqlanadi (yuqoridagi jadvalda).',
       'Viyet teoremasi tenglamani yechmasdan ildizlar yig‘indisi va ko‘paytmasini beradi. Butun koeffitsientli sodda tenglamalarda ildizni tez topishga yordam beradi: x² − 7x + 12 = 0 da yig‘indisi 7, ko‘paytmasi 12, demak 3 va 4.',
       'Javobni tekshirish: ildizlarni Viyet teoremasiga yoki tenglamaning o‘ziga qo‘ying.',
     ],
@@ -385,16 +380,16 @@ export const algebraTopics: Topic[] = [
     category: 'tenglamalar',
     addedAt: '2026-12-24',
     keywords: [
-      'tenglamalar sistemasi', 'sistema', 'ikki noma‘lumli', 'o‘rniga qo‘yish usuli', 'qo‘shish usuli',
-      'kramer', 'ikki noma‘lum', 'x va y', 'yechimi yo‘q', 'cheksiz ko‘p yechim',
+      'tenglamalar sistemasi', 'sistema', 'ikki noma’lumli', 'o‘rniga qo‘yish usuli', 'qo‘shish usuli',
+      'kramer', 'ikki noma’lum', 'x va y', 'yechimi yo‘q', 'cheksiz ko‘p yechim',
     ],
-    tools: ['solver', 'graph'],
+    tools: ['graph'],
     formulas: ['system-cramer'],
     verified: true,
     theory: [
       'O‘rniga qo‘yish usuli: bitta tenglamadan x ni (yoki y ni) boshqasi orqali ifodalang va ikkinchi tenglamaga qo‘ying.',
-      'Qo‘shish usuli: tenglamalarni shunday sonlarga ko‘paytiringki, birining noma‘lumi qarama-qarshi koeffitsientli bo‘lsin, keyin tenglamalarni hadma-had qo‘shing.',
-      'Grafik ma‘nosi: har bir tenglama to‘g‘ri chiziqni beradi. Yechim — ikkala chiziqning kesishish nuqtasi. Parallel chiziqlar — yechim yo‘q, ustma-ust tushsa — cheksiz ko‘p yechim.',
+      'Qo‘shish usuli: tenglamalarni shunday sonlarga ko‘paytiringki, birining noma’lumi qarama-qarshi koeffitsientli bo‘lsin, keyin tenglamalarni hadma-had qo‘shing.',
+      'Grafik ma’nosi: har bir tenglama to‘g‘ri chiziqni beradi. Yechim — ikkala chiziqning kesishish nuqtasi. Parallel chiziqlar — yechim yo‘q, ustma-ust tushsa — cheksiz ko‘p yechim.',
       'Javobni ikkala tenglamaga qo‘yib tekshiring. Juftlik (x; y) tartibi bilan yoziladi.',
     ],
     theoryTable: {

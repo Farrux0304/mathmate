@@ -197,7 +197,7 @@ export const FORMULAS: Formula[] = [
     topic: 'algebra',
     name: 'Proporsiyaning asosiy xossasi',
     tex: '\\frac{a}{b} = \\frac{c}{d} \\;\\Longleftrightarrow\\; ad = bc',
-    description: 'Proporsiyada o‘rtadagi hadlar ko‘paytmasi chetdagi hadlar ko‘paytmasiga teng (b ≠ 0, d ≠ 0). Noma‘lum hadni topishda ishlatiladi.',
+    description: 'Proporsiyada o‘rtadagi hadlar ko‘paytmasi chetdagi hadlar ko‘paytmasiga teng (b ≠ 0, d ≠ 0). Noma’lum hadni topishda ishlatiladi.',
   },
   {
     id: 'gcd-lcm',
@@ -265,7 +265,7 @@ export const FORMULAS: Formula[] = [
     topic: 'algebra',
     name: 'Chiziqli tenglama',
     tex: '\\begin{gathered} ax + b = 0 \\;\\Longrightarrow \\\\[4pt] x = -\\frac{b}{a} \\quad (a \\neq 0) \\end{gathered}',
-    description: 'Noma‘lumli had bir tomonga, sonlar ikkinchi tomonga o‘tkaziladi, keyin koeffitsientga bo‘linadi. a = 0 bo‘lsa, ildiz yo‘q yoki cheksiz ko‘p.',
+    description: 'Noma’lumli had bir tomonga, sonlar ikkinchi tomonga o‘tkaziladi, keyin koeffitsientga bo‘linadi. a = 0 bo‘lsa, ildiz yo‘q yoki cheksiz ko‘p.',
   },
   {
     id: 'quad-even-b',
@@ -292,7 +292,7 @@ export const FORMULAS: Formula[] = [
   {
     id: 'system-cramer',
     topic: 'algebra',
-    name: 'Ikki noma‘lumli sistema (formula bilan)',
+    name: 'Ikki noma’lumli sistema (formula bilan)',
     tex: '\\begin{gathered} \\begin{cases} a_1 x + b_1 y = c_1 \\\\ a_2 x + b_2 y = c_2 \\end{cases} \\\\[14pt] x = \\frac{c_1 b_2 - c_2 b_1}{a_1 b_2 - a_2 b_1} \\\\[14pt] y = \\frac{a_1 c_2 - a_2 c_1}{a_1 b_2 - a_2 b_1} \\end{gathered}',
     description: 'Maxraj a₁b₂ − a₂b₁ ≠ 0 bo‘lsa sistemaning bitta yechimi bor. Maxraj nol bo‘lsa, yechim yo‘q yoki cheksiz ko‘p.',
   },

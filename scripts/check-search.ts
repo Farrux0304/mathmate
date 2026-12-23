@@ -71,6 +71,10 @@ const TOPIC_CASES: Array<[query: string, ids: string[], limit?: number]> = [
   ['qisqa kopaytirish', ['qisqa-kopaytirish']],
   ['kopaytuvchilarga ajratish', ['kopaytuvchilarga-ajratish']],
   ['chiziqli tenglama', ['chiziqli-tenglama']],
+  ['çiziqli tenglama', ['chiziqli-tenglama']],
+  ['ÇİZİQLİ TENGLAMA', ['chiziqli-tenglama']],
+  ['köpaytiriş', ['qisqa-kopaytirish']],
+  ['qisqa köpaytiriş', ['qisqa-kopaytirish']],
 ];
 for (const [q, ids, limit = 2] of TOPIC_CASES) {
   const s = summary(q);
@@ -99,8 +103,10 @@ for (const q of ['kvadrat tengsizlik', 'kvadrat tengsizlk', 'tengsizlik']) {
 
 console.log('\nBir xil natija beradigan yozuvlar:');
 for (const group of [
-  ['o‘zgaruvchi', 'ozgaruvchi', "o'zgaruvchi", 'o’zgaruvchi', 'oʻzgaruvchi', 'oʼzgaruvchi', 'o`zgaruvchi', 'ўзгарувчи', 'O‘ZGARUVCHI'],
-  ['yig‘indi', 'yigindi', 'йиғинди'],
+  ['o‘zgaruvchi', 'ozgaruvchi', "o'zgaruvchi", 'o’zgaruvchi', 'oʻzgaruvchi', 'oʼzgaruvchi', 'o`zgaruvchi', 'ўзгарувчи', 'O‘ZGARUVCHI', 'özgaruvçi', 'ÖZGARUVÇİ', 'o\u0308zgaruvc\u0327i'],
+  ['yig‘indi', 'yigindi', 'йиғинди', 'yiğindi'],
+  ['ko‘paytirish', 'kopaytirish', 'кўпайтириш', 'köpaytiriş'],
+  ['noma’lum', 'noma‘lum', 'nomalum', 'номаълум'],
 ]) {
   const first = show(summary(group[0]));
   const same = group.every((q) => show(summary(q)) === first && normalize(q) === normalize(group[0]));
@@ -130,6 +136,15 @@ for (const q of ['logarifm', 'логарифм', 'integral', 'qwerty', '', '   '
   check(`“${q}”`, s.topics.length + s.formulas.length + s.calculators.length === 0, show(s));
 }
 
+console.log('\nTasodifiy so‘zlar xato bermaydi:');
+for (const [a, b] of [
+  ['şaklini', 'shaklini'],
+  ['çşöğ', 'chshog'],
+  ['ğ', 'g'],
+]) {
+  check(`“${a}” = “${b}”`, show(summary(a)) === show(summary(b)), show(summary(a)));
+}
+
 console.log('\nYashirilgan fanlar (geometriya, fizika):');
 {
   const topics = [geometry, physics].flatMap((s) => s.chapters.flatMap((c) => c.topics));
@@ -156,6 +171,9 @@ console.log('\nKontent:');
   const ids = TOPICS.map((t) => t.id);
   check('mavzu id lari takrorlanmas', new Set(ids).size === ids.length, ids.join(', '));
   check('addedAt: YYYY-MM-DD', TOPICS.every((t) => /^\d{4}-\d{2}-\d{2}$/.test(t.addedAt)), TOPICS.map((t) => t.addedAt).join(', '));
+  // ‘ faqat o‘ va g‘ da, tutuq belgisi — ’
+  const badApostrophes = JSON.stringify([TOPICS, FORMULAS]).match(/[\p{L}’]*(?<![og])‘[\p{L}‘’]*/giu) ?? [];
+  check('tutuq belgisi to‘g‘ri (ya’ni, ma’no)', badApostrophes.length === 0, badApostrophes.join(', ') || 'hammasi to‘g‘ri');
   const recent = recentTopics();
   const dates = TOPICS.map((t) => t.addedAt).sort().reverse();
   check('yangi qo‘shilganlar: eng so‘nggi 5 ta', recent.map((t) => t.addedAt).join() === dates.slice(0, 5).join(), recent.map((t) => t.id).join(', '));

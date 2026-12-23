@@ -1,5 +1,12 @@
 # O'zgarishlar
 
+## 0.10.1
+
+- Qidiruv yangi o‘zbek alifbosini ham tushunadi: ö, ğ, ş, ç ("çiziqli" = "chiziqli", "köpaytiriş" = "ko‘paytirish").
+- "Sinab ko‘r" bo‘limi hisoblagichi mos kelmaydigan mavzulardan olib tashlandi.
+- Tutuq belgisi to‘g‘rilandi: ya’ni, ma’nosi, noma’lum.
+- Kvadrat tenglama eslatmasida jadvalga ishora to‘g‘rilandi.
+
 ## 0.10.0
 
 - 10 ta yangi mavzu: oddiy kasrlar; foiz, nisbat va proporsiya; EKUB va EKUK; daraja xossalari; ildizlar; qisqa ko‘paytirish formulalari; ko‘paytuvchilarga ajratish; chiziqli tenglama; kvadrat tenglama; tenglamalar sistemasi.

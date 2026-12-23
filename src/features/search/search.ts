@@ -14,11 +14,15 @@ const CYRILLIC: Record<string, string> = {
   ъ: '', ы: 'i', ь: '', э: 'e', ю: 'yu', я: 'ya', ў: 'o', қ: 'q', ғ: 'g', ҳ: 'h',
 };
 
-/** Kichik harf, apostrofsiz, faqat lotin: "O‘ZGARUVCHI", "ozgaruvchi" va "ўзгарувчи" bir xil bo'ladi */
+/** Yangi o'zbek alifbosi (2027-yil 22-apreldan) → apostrofsiz eski yozuv. Kontent hozircha eski alifboda. */
+const NEW_LATIN: Record<string, string> = { ö: 'o', ğ: 'g', ş: 'sh', ç: 'ch' };
+
+/** Kichik harf, apostrofsiz, faqat lotin: "O‘ZGARUVCHI", "ozgaruvchi", "özgaruvçi" va "ўзгарувчи" bir xil bo'ladi */
 export function normalize(text: string): string {
   return text
     .normalize('NFC')
     .toLowerCase()
+    .replace(/[öğşç]/g, (ch) => NEW_LATIN[ch])
     .replace(/['‘’ʻʼ`´′]/g, '')
     .replace(/(^|[^\p{L}]|[аеёиоуўэюяы])е/gu, '$1ye')
     .replace(/[а-яёўқғҳ]/g, (ch) => CYRILLIC[ch] ?? ch)
