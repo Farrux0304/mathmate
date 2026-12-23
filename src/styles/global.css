@@ -1963,6 +1963,7 @@ code {
 }
 .block__title::before {
   content: '';
+  flex-shrink: 0;
   width: 8px;
   height: 8px;
   border-radius: 50%;

@@ -2,7 +2,7 @@
  * Qidiruvni tekshirish: `npm run check:search` (`npm run check` tarkibida).
  * Biror tekshiruv o'tmasa — jarayon 1 kodi bilan tugaydi.
  */
-import { ENABLED_SUBJECTS, TOPICS, VISIBLE_CATEGORIES } from '../src/content';
+import { ENABLED_SUBJECTS, recentTopics, TOPICS, VISIBLE_CATEGORIES } from '../src/content';
 import { geometry } from '../src/content/geometry';
 import { physics } from '../src/content/physics';
 import { FORMULAS } from '../src/features/formulas/data';
@@ -14,6 +14,7 @@ declare const process: { exit(code: number): never };
 const KF = 'kvadrat-funksiya';
 const KT = 'kvadrat-tengsizlik';
 const TA = 'trigonometrik-ayniyatlar';
+const KTENG = 'kvadrat-tenglama';
 
 let failed = 0;
 let passed = 0;
@@ -39,17 +40,17 @@ const summary = (q: string) => {
 const show = (s: ReturnType<typeof summary>) =>
   `[${s.topics.join(', ')}] [${s.formulas.join(', ')}] [${s.calculators.join(', ')}]`;
 
-console.log('Mavzular (kutilgan mavzular birinchi 2 ta ichida):');
-const TOPIC_CASES: Array<[string, string[]]> = [
+console.log('Mavzular (kutilgan mavzular birinchi 2 ta ichida, boshqa chegara alohida yozilgan):');
+const TOPIC_CASES: Array<[query: string, ids: string[], limit?: number]> = [
   ['parabola', [KF]],
   ['parabolaning uchi', [KF]],
-  ['diskriminant', [KT, KF]],
-  ['diskriminant formulasi', [KT, KF]],
+  ['diskriminant', [KTENG, KT, KF], 3],
+  ['diskriminant formulasi', [KTENG, KT, KF], 3],
   ['keltirish', [TA]],
   ['keltirish formulalari', [TA]],
   ['kvadrat tengsizlk', [KT]],
   ['kvadrat tengsizligi', [KT]],
-  ['kvad', [KF, KT]],
+  ['kvad', [KTENG, KF, KT], 4],
   ['kvardat funksiya', [KF]],
   ['квадрат функция', [KF]],
   ['Квадрат тенгсизлик', [KT]],
@@ -59,10 +60,21 @@ const TOPIC_CASES: Array<[string, string[]]> = [
   ['SINUS', [TA]],
   ['simmetriya o`qi', [KF]],
   ['funksiyalar va grafiklar', [KF]],
+  ['kasr', ['oddiy-kasrlar']],
+  ['каср', ['oddiy-kasrlar']],
+  ['foiz', ['foiz-nisbat']],
+  ['ekub', ['ekub-ekuk']],
+  ['daraja', ['daraja-xossalari']],
+  ['ildiz', ['ildizlar']],
+  ['viyet', [KTENG]],
+  ['sistema', ['tenglamalar-sistemasi']],
+  ['qisqa kopaytirish', ['qisqa-kopaytirish']],
+  ['kopaytuvchilarga ajratish', ['kopaytuvchilarga-ajratish']],
+  ['chiziqli tenglama', ['chiziqli-tenglama']],
 ];
-for (const [q, ids] of TOPIC_CASES) {
+for (const [q, ids, limit = 2] of TOPIC_CASES) {
   const s = summary(q);
-  check(`“${q}”`, ids.every((id) => s.topics.slice(0, 2).includes(id)), show(s));
+  check(`“${q}”`, ids.every((id) => s.topics.slice(0, limit).includes(id)), show(s));
 }
 
 console.log('\nEng mos mavzu birinchi turadi:');
@@ -70,6 +82,12 @@ for (const [q, id] of [
   ['kvadrat funksiya', KF],
   ['kvadrat tengsizlik', KT],
   ['tengsizlik', KT],
+  ['kvadrat tenglama', KTENG],
+  ['kasr', 'oddiy-kasrlar'],
+  ['foiz', 'foiz-nisbat'],
+  ['ekub', 'ekub-ekuk'],
+  ['daraja', 'daraja-xossalari'],
+  ['ildiz', 'ildizlar'],
 ]) {
   check(`“${q}”`, summary(q).topics[0] === id, show(summary(q)));
 }
@@ -107,7 +125,7 @@ for (const [q, id] of [
 }
 
 console.log('\nBo‘sh natija:');
-for (const q of ['kasr', 'каср', 'integral', 'qwerty', '', '   ', '?!']) {
+for (const q of ['logarifm', 'логарифм', 'integral', 'qwerty', '', '   ', '?!']) {
   const s = summary(q);
   check(`“${q}”`, s.topics.length + s.formulas.length + s.calculators.length === 0, show(s));
 }
@@ -138,6 +156,9 @@ console.log('\nKontent:');
   const ids = TOPICS.map((t) => t.id);
   check('mavzu id lari takrorlanmas', new Set(ids).size === ids.length, ids.join(', '));
   check('addedAt: YYYY-MM-DD', TOPICS.every((t) => /^\d{4}-\d{2}-\d{2}$/.test(t.addedAt)), TOPICS.map((t) => t.addedAt).join(', '));
+  const recent = recentTopics();
+  const dates = TOPICS.map((t) => t.addedAt).sort().reverse();
+  check('yangi qo‘shilganlar: eng so‘nggi 5 ta', recent.map((t) => t.addedAt).join() === dates.slice(0, 5).join(), recent.map((t) => t.id).join(', '));
   const missing = TOPICS.flatMap((t) => (t.formulas ?? []).filter((id) => !FORMULAS.some((f) => f.id === id)));
   check('formula id lari mavjud', missing.length === 0, missing.join(', ') || 'hammasi bor');
 }

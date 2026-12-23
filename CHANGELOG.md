@@ -1,5 +1,12 @@
 # O'zgarishlar
 
+## 0.10.0
+
+- 10 ta yangi mavzu: oddiy kasrlar; foiz, nisbat va proporsiya; EKUB va EKUK; daraja xossalari; ildizlar; qisqa ko‘paytirish formulalari; ko‘paytuvchilarga ajratish; chiziqli tenglama; kvadrat tenglama; tenglamalar sistemasi.
+- 19 ta yangi formula kartasi. Keng formulalar 360 px ekranga sig‘adigan qilib qatorlarga bo‘lindi.
+- Bosh sahifada yangi bo‘limlar: Sonlar va kasrlar, Darajalar va ildizlar, Ifodalarni soddalashtirish, Tenglamalar.
+- Qidiruv tekshiruvi yangi mavzular bilan kengaytirildi.
+
 ## 0.9.0
 
 - Yangi tuzilma: fan, bob va sinf o‘rniga qidiruv va bo‘limlar. Mavzular yassi ro‘yxatda, har biri bitta bo‘limga tegishli.
