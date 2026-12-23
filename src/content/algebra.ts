@@ -99,7 +99,75 @@ export const algebra: Subject = {
             },
           ],
         },
-        { id: 'trigonometrik-ayniyatlar', title: 'Trigonometrik ayniyatlar', kind: 'topic' },
+        {
+          id: 'trigonometrik-ayniyatlar',
+          title: 'Trigonometrik ayniyatlar',
+          kind: 'topic',
+          tools: ['graph'],
+          formulas: [
+            'trig-basic',
+            'trig-values',
+            'trig-parity',
+            'trig-reduction',
+            'trig-addition',
+            'trig-double',
+            'trig-sum-to-product',
+            'trig-product-to-sum',
+            'trig-power-reduction',
+            'trig-half-angle',
+            'trig-via-tg-half',
+          ],
+          verified: true,
+          theory: [
+            'Trigonometrik ayniyat — ifodalar ma’noga ega bo‘lgan barcha burchaklarda to‘g‘ri bo‘ladigan tenglik. Formulalarni birdaniga yodlash shart emas: eng muhimlari asosiy ayniyatlar, qo‘shish formulalari va keltirish qoidasi. Ikkilangan burchak, yig‘indini ko‘paytmaga almashtirish kabi formulalarning ko‘pi qo‘shish formulalaridan kelib chiqadi.',
+            'Funksiya ishorasi burchak qaysi chorakda turishiga bog‘liq. I chorakda to‘rttasi ham musbat. II chorakda faqat sinus musbat (kosinus, tangens, kotangens manfiy). III chorakda faqat tangens va kotangens musbat. IV chorakda faqat kosinus musbat.',
+            'Keltirish formulalarini eslab qolish qoidasi (qo‘shimcha tushuntirish): ① burchak π/2 yoki 3π/2 dan boshlansa, funksiya nomi almashadi (sin ↔ cos, tg ↔ ctg); π yoki 2π dan boshlansa, nomi o‘zgarmaydi. ② Ishorani aniqlash uchun α ni o‘tkir burchak deb tasavvur qil: berilgan burchak qaysi chorakka tushadi va asl funksiya o‘sha chorakda qanday ishorali bo‘lsa, javobda ham shu ishora qo‘yiladi.',
+            'Masalan, sin(π + α): burchak π dan boshlanadi, nom o‘zgarmaydi. α o‘tkir bo‘lsa, π + α III chorakda, u yerda sinus manfiy. Demak, sin(π + α) = −sinα. Yana bir misol: cos(3π/2 + α): burchak 3π/2 dan boshlanadi, nom almashadi (cos → sin). 3π/2 + α IV chorakda, u yerda kosinus musbat. Demak, cos(3π/2 + α) = sinα.',
+            'tgα faqat cosα ≠ 0 bo‘lganda, ctgα faqat sinα ≠ 0 bo‘lganda ma’noga ega. Kasrli formulalarda maxraj nolga teng bo‘lmasligi shart.',
+          ],
+          examples: [
+            {
+              problem: 'sin 105°',
+              answer: 'sin(60° + 45°) = sin60°·cos45° + cos60°·sin45° = (√6 + √2)/4',
+            },
+            {
+              problem: 'tg 75°',
+              answer: 'tg(45° + 30°) = (1 + √3/3) / (1 − √3/3) = 2 + √3',
+            },
+            {
+              problem: 'sin α = 3/5 va π/2 < α < π bo‘lsa, sin 2α va cos 2α ni toping',
+              answer: 'II chorakda cos α = −4/5. sin 2α = 2·(3/5)·(−4/5) = −24/25; cos 2α = 1 − 2·(3/5)² = 7/25',
+            },
+            {
+              problem: 'sin 1230°',
+              answer: '1230° = 3·360° + 150°, demak sin 1230° = sin 150° = sin(180° − 30°) = sin 30° = 1/2',
+            },
+            {
+              problem: 'cos(7π/6)',
+              answer: '7π/6 = π + π/6: nom o‘zgarmaydi, III chorakda kosinus manfiy. cos(7π/6) = −cos(π/6) = −√3/2',
+            },
+            {
+              problem: 'ctg(−π/3)',
+              answer: 'ctg(−π/3) = −ctg(π/3) = −√3/3',
+            },
+            {
+              problem: 'sin 75° + sin 15°',
+              answer: '2·sin45°·cos30° = 2·(√2/2)·(√3/2) = √6/2',
+            },
+            {
+              problem: 'cos 75° · cos 15°',
+              answer: '(1/2)·(cos90° + cos60°) = (1/2)·(0 + 1/2) = 1/4',
+            },
+            {
+              problem: 'sin 2α / (1 + cos 2α) ni soddalashtiring (cos α ≠ 0)',
+              answer: '2 sinα cosα / (2 cos²α) = tg α',
+            },
+            {
+              problem: 'sin10°·cos20° + cos10°·sin20°',
+              answer: 'sin(10° + 20°) = sin 30° = 1/2',
+            },
+          ],
+        },
         { id: 'progressiyalar', title: 'Arifmetik va geometrik progressiyalar', kind: 'topic' },
       ],
     },

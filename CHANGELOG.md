@@ -1,5 +1,9 @@
 # O'zgarishlar
 
+## 0.7.2
+
+- Trigonometrik ayniyatlar mavzusi: 11 ta formula kartasi, nazariya, 10 ta misol.
+
 ## 0.7.1
 
 - Kvadrat funksiya mavzusi qo'shildi, kvadrat tengsizlik darslik atamalariga moslandi, ∞ yozuvi birxillashtirildi.
