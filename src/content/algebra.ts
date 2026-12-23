@@ -14,17 +14,23 @@ export const algebra: Subject = {
           title: 'Kvadrat funksiya',
           kind: 'topic',
           tools: ['solver', 'graph'],
-          formulas: ['quadratic-roots'],
+          formulas: ['quad-func-def', 'quad-func-vertex', 'quadratic-roots'],
           verified: true,
           theory: [
-            'y = ax² + bx + c ko‘rinishdagi funksiya kvadrat funksiya deyiladi (a, b, c — haqiqiy sonlar, a ≠ 0, x — haqiqiy o‘zgaruvchi). Grafigi parabola.',
-            'Parabola tarmoqlari a > 0 bo‘lsa yuqoriga, a < 0 bo‘lsa pastga qaragan.',
-            'Parabola uchi (x₀; y₀): x₀ = −b/(2a), y₀ = ax₀² + bx₀ + c = −D/(4a), bunda D = b² − 4ac. Uch orqali o‘tuvchi va Oy o‘qiga parallel to‘g‘ri chiziqqa nisbatan parabola simmetrik.',
-            'Oy o‘qi bilan kesishish nuqtasi (0; c). Ox o‘qi bilan kesishish nuqtalarining abssissalari funksiyaning nollari: ax² + bx + c = 0 tenglamani yechib topiladi.',
-            'Grafik chizish tartibi: ① tarmoqlar yo‘nalishi (a ning ishorasi); ② uch (x₀; y₀) ni koordinata tekisligida belgilash; ③ nollarni topish (bo‘lsa); nol bo‘lmasa, (0; c) va unga simmetrik (2x₀; c) nuqtalarni olish; ④ nuqtalarni silliq egri chiziq bilan tutashtirish (aniqroq bo‘lishi uchun yana bir-ikki nuqta olish mumkin).',
-            'Xossalari: 1) aniqlanish sohasi D(y) = (−∞; ∞). 2) Qiymatlar to‘plami: a > 0 bo‘lsa E(y) = [y₀; ∞), a < 0 bo‘lsa E(y) = (−∞; y₀]. 3) a > 0 bo‘lsa x = x₀ da eng kichik qiymat y₀ (eng katta qiymat yo‘q); a < 0 bo‘lsa x = x₀ da eng katta qiymat y₀ (eng kichik qiymat yo‘q). 4) Nollari: D > 0 bo‘lsa ikkita, D = 0 bo‘lsa bitta, D < 0 bo‘lsa nol yo‘q. 5) Monotonlik: a > 0 bo‘lsa (−∞; x₀] da kamayuvchi, [x₀; ∞) da o‘suvchi; a < 0 bo‘lsa (−∞; x₀] da o‘suvchi, [x₀; ∞) da kamayuvchi. 6) b = 0 bo‘lsa funksiya juft; b ≠ 0 bo‘lsa juft ham, toq ham emas.',
-            'Qo‘shimcha (maktab matnida yo‘q): uch shakli y = a(x − x₀)² + y₀. Bunda uchning koordinatalari ko‘rinib turadi. Masalan, x² − 4x + 3 = (x − 2)² − 1, uchi (2; −1).',
+            'Aniqlanish sohasi D(y) = (−∞; ∞). Nollari ax² + bx + c = 0 tenglamadan topiladi: D > 0 bo‘lsa ikkita, D = 0 bo‘lsa bitta, D < 0 bo‘lsa nol yo‘q.',
+            'Grafik chizish: ① tarmoqlar yo‘nalishi (a ning ishorasi); ② uch (x₀; y₀); ③ nollar, ular bo‘lmasa (0; c) va unga simmetrik (2x₀; c) nuqta; ④ nuqtalarni silliq egri chiziq bilan tutashtirish.',
           ],
+          theoryTable: {
+            caption: 'Kvadrat funksiya xossalari',
+            head: ['', 'a > 0', 'a < 0'],
+            rows: [
+              ['Tarmoqlari', 'yuqoriga', 'pastga'],
+              ['Eng kichik / eng katta qiymat', 'eng kichik qiymat y₀ (eng kattasi yo‘q)', 'eng katta qiymat y₀ (eng kichigi yo‘q)'],
+              ['Qiymatlar to‘plami E(y)', '[y₀; ∞)', '(−∞; y₀]'],
+              ['Kamayuvchi', '(−∞; x₀]', '[x₀; ∞)'],
+              ['O‘suvchi', '[x₀; ∞)', '(−∞; x₀]'],
+            ],
+          },
           examples: [
             {
               problem: 'y = x² − 4x + 3',
@@ -40,11 +46,6 @@ export const algebra: Subject = {
               problem: 'y = x² + 2x + 2',
               answer:
                 'tarmoqlar yuqoriga; uch (−1; 1); D = −4, nollari yo‘q; Oy bilan (0; 2); E(y) = [1; ∞); (−∞; −1] da kamayuvchi, [−1; ∞) da o‘suvchi',
-            },
-            {
-              problem: 'y = 2x² − 8x + 6',
-              answer:
-                'tarmoqlar yuqoriga; uch (2; −2); nollari 1 va 3; Oy bilan (0; 6); E(y) = [−2; ∞); (−∞; 2] da kamayuvchi, [2; ∞) da o‘suvchi',
             },
             {
               problem: 'y = x² − 6x + 9',
@@ -68,9 +69,6 @@ export const algebra: Subject = {
           formulas: ['quadratic-roots'],
           verified: true,
           theory: [
-            'Kvadrat tengsizlik deb ax² + bx + c > 0 ko‘rinishdagi tengsizlikka aytiladi (a ≠ 0). > o‘rniga <, ≥ yoki ≤ ham bo‘lishi mumkin.',
-            'Uni parabola yordamida tushunish oson. y = ax² + bx + c ning grafigi parabola. «> 0» parabola x o‘qidan yuqorida turgan x larni, «< 0» esa pastda turgan x larni so‘raydi.',
-            'Kvadrat tengsizlikni uch usulda yechish mumkin: ① chap tomonni ko‘paytuvchilarga ajratib, chiziqli tengsizliklar sistemasiga keltirish (har bir hol alohida ko‘rib chiqiladi); ② kvadrat funksiya grafigi yordamida (tarmoqlar yo‘nalishi va nollarga qarab); ③ oraliqlar usuli (nollar son o‘qini oraliqlarga bo‘ladi, har bir oraliqda funksiya o‘z ishorasini saqlaydi). Quyida asosan ikkinchi va uchinchi usul ishlatiladi.',
             'Yechish tartibi: ① hamma hadlarni chapga o‘tkazib, o‘ng tomonni 0 qil; ② a manfiy bo‘lsa, ikki tomonni −1 ga ko‘paytir va tengsizlik belgisini teskarisiga almashtir; ③ ax² + bx + c = 0 tenglamaning ildizlarini top; ④ ildizlarni son o‘qiga qo‘y; ⑤ parabolaning tarmoqlari yuqoriga qaraganda ildizlardan tashqarida ifoda musbat, ichida manfiy bo‘lishini ishlat; ⑥ javobni yoz: < yoki > bo‘lsa chegara nuqtalar kiritilmaydi (yumaloq qavs), ≤ yoki ≥ bo‘lsa kiritiladi (kvadrat qavs).',
             'Eng ko‘p uchraydigan xato: manfiy songa ko‘paytirganda tengsizlik belgisini o‘zgartirishni unutish.',
           ],
@@ -89,7 +87,6 @@ export const algebra: Subject = {
             { problem: '−x² + 2x + 8 ≥ 0', answer: '[−2; 4]' },
             { problem: 'x² + 2x + 5 > 0', answer: 'barcha haqiqiy sonlar' },
             { problem: 'x² − 6x + 9 ≤ 0', answer: 'x = 3' },
-            { problem: 'x² + 1 < 0', answer: 'yechim yo‘q (x ∈ ∅)' },
           ],
           sources: [
             {
@@ -119,20 +116,14 @@ export const algebra: Subject = {
           ],
           verified: true,
           theory: [
-            'Trigonometrik ayniyat — ifodalar ma’noga ega bo‘lgan barcha burchaklarda to‘g‘ri bo‘ladigan tenglik. Formulalarni birdaniga yodlash shart emas: eng muhimlari asosiy ayniyatlar, qo‘shish formulalari va keltirish qoidasi. Ikkilangan burchak, yig‘indini ko‘paytmaga almashtirish kabi formulalarning ko‘pi qo‘shish formulalaridan kelib chiqadi.',
             'Funksiya ishorasi burchak qaysi chorakda turishiga bog‘liq. I chorakda to‘rttasi ham musbat. II chorakda faqat sinus musbat (kosinus, tangens, kotangens manfiy). III chorakda faqat tangens va kotangens musbat. IV chorakda faqat kosinus musbat.',
             'Keltirish formulalarini eslab qolish qoidasi (qo‘shimcha tushuntirish): ① burchak π/2 yoki 3π/2 dan boshlansa, funksiya nomi almashadi (sin ↔ cos, tg ↔ ctg); π yoki 2π dan boshlansa, nomi o‘zgarmaydi. ② Ishorani aniqlash uchun α ni o‘tkir burchak deb tasavvur qil: berilgan burchak qaysi chorakka tushadi va asl funksiya o‘sha chorakda qanday ishorali bo‘lsa, javobda ham shu ishora qo‘yiladi.',
-            'Masalan, sin(π + α): burchak π dan boshlanadi, nom o‘zgarmaydi. α o‘tkir bo‘lsa, π + α III chorakda, u yerda sinus manfiy. Demak, sin(π + α) = −sinα. Yana bir misol: cos(3π/2 + α): burchak 3π/2 dan boshlanadi, nom almashadi (cos → sin). 3π/2 + α IV chorakda, u yerda kosinus musbat. Demak, cos(3π/2 + α) = sinα.',
             'tgα faqat cosα ≠ 0 bo‘lganda, ctgα faqat sinα ≠ 0 bo‘lganda ma’noga ega. Kasrli formulalarda maxraj nolga teng bo‘lmasligi shart.',
           ],
           examples: [
             {
               problem: 'sin 105°',
               answer: 'sin(60° + 45°) = sin60°·cos45° + cos60°·sin45° = (√6 + √2)/4',
-            },
-            {
-              problem: 'tg 75°',
-              answer: 'tg(45° + 30°) = (1 + √3/3) / (1 − √3/3) = 2 + √3',
             },
             {
               problem: 'sin α = 3/5 va π/2 < α < π bo‘lsa, sin 2α va cos 2α ni toping',
@@ -147,24 +138,12 @@ export const algebra: Subject = {
               answer: '7π/6 = π + π/6: nom o‘zgarmaydi, III chorakda kosinus manfiy. cos(7π/6) = −cos(π/6) = −√3/2',
             },
             {
-              problem: 'ctg(−π/3)',
-              answer: 'ctg(−π/3) = −ctg(π/3) = −√3/3',
-            },
-            {
               problem: 'sin 75° + sin 15°',
               answer: '2·sin45°·cos30° = 2·(√2/2)·(√3/2) = √6/2',
             },
             {
-              problem: 'cos 75° · cos 15°',
-              answer: '(1/2)·(cos90° + cos60°) = (1/2)·(0 + 1/2) = 1/4',
-            },
-            {
               problem: 'sin 2α / (1 + cos 2α) ni soddalashtiring (cos α ≠ 0)',
               answer: '2 sinα cosα / (2 cos²α) = tg α',
-            },
-            {
-              problem: 'sin10°·cos20° + cos10°·sin20°',
-              answer: 'sin(10° + 20°) = sin 30° = 1/2',
             },
           ],
         },

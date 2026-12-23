@@ -1,10 +1,12 @@
 import { useEffect, useRef } from 'react';
 import { BottomNav } from './components/BottomNav';
 import { Header } from './components/Header';
+import { KEYBOARD_SLOT_ID } from './components/MathKeyboard';
 import { TABS, type TabId } from './features/registry';
 import { useSubjectsNav } from './features/subjects/nav';
 import { screenKey, screenSubject, screenTitle, Subjects } from './features/subjects/Subjects';
 import { useLocalStorage } from './hooks/useLocalStorage';
+import { closeKeyboard, useKeyboardOpen } from './hooks/useMathKeyboard';
 import { useBackButton } from './hooks/useNative';
 import { useTheme } from './hooks/useTheme';
 
@@ -12,6 +14,7 @@ export default function App() {
   const { theme, toggle } = useTheme();
   const [storedTab, setTab] = useLocalStorage<TabId>('mathmate.tab', 'subjects');
   const { screen, open, back } = useSubjectsNav();
+  const keyboardOpen = useKeyboardOpen();
   const mainRef = useRef<HTMLElement>(null);
 
   // Eski versiyadagi bo'limlar (solver, geometry, ...) endi menyuda yo'q — Fanlar ochiladi
@@ -30,9 +33,11 @@ export default function App() {
     setTab(id);
   };
 
-  // Telefonning "orqaga" tugmasi: Fanlar ichida bir pog'ona orqaga, Kalkulyator/Grafik'dan — Fanlar'ga,
+  // Telefonning "orqaga" tugmasi: avval ekran klaviaturasi yopiladi, keyin:
+  // Fanlar ichida bir pog'ona orqaga, Kalkulyator/Grafik'dan — Fanlar'ga,
   // Fanlar bosh sahifasida — ilovani yopish (false qaytaramiz)
   useBackButton(() => {
+    if (closeKeyboard()) return true;
     if (!inSubjects) {
       setTab('subjects');
       return true;
@@ -47,7 +52,7 @@ export default function App() {
   const ActiveComponent = active.Component;
 
   return (
-    <div className={`app${active.fitScreen ? ' app--fit' : ''}`}>
+    <div className={`app${active.fitScreen ? ' app--fit' : ''}${keyboardOpen ? ' app--kb' : ''}`}>
       <Header
         title={inSubjects ? screenTitle(screen) : active.title}
         theme={theme}
@@ -60,7 +65,9 @@ export default function App() {
           {inSubjects ? <Subjects screen={screen} open={open} /> : ActiveComponent && <ActiveComponent />}
         </div>
       </main>
-      <BottomNav items={TABS} activeId={active.id} onSelect={selectTab} />
+      {/* Ekran klaviaturasi shu yerga chiziladi (MathKeyboard) — ochiqligida pastki menyu yashirinadi */}
+      <div id={KEYBOARD_SLOT_ID} />
+      {!keyboardOpen && <BottomNav items={TABS} activeId={active.id} onSelect={selectTab} />}
     </div>
   );
 }

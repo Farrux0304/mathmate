@@ -131,6 +131,21 @@ export const FORMULAS: Formula[] = [
     description: 'Sinus, kosinus va tangensni bitta o‘zgaruvchi t = tg(α/2) orqali ifodalaydi.',
     legend: [['t', 'α/2 burchakning tangensi']],
   },
+  {
+    id: 'quad-func-def',
+    topic: 'algebra',
+    name: 'Kvadrat funksiya',
+    tex: 'y = ax^2 + bx + c,\\; a \\neq 0',
+    description: 'Grafigi parabola. a > 0 bo‘lsa tarmoqlari yuqoriga, a < 0 bo‘lsa pastga qaragan.',
+  },
+  {
+    id: 'quad-func-vertex',
+    topic: 'algebra',
+    name: 'Parabola uchi',
+    tex: '\\begin{gathered} D = b^2 - 4ac \\\\[14pt] x_0 = -\\frac{b}{2a} \\\\[14pt] y_0 = ax_0^2 + bx_0 + c = -\\frac{D}{4a} \\end{gathered}',
+    description: 'Uchdan o‘tuvchi vertikal to‘g‘ri chiziq x = x₀ — simmetriya o‘qi. Oy o‘qi bilan kesishish nuqtasi (0; c).',
+    legend: [['(x_0; y_0)', 'parabola uchi']],
+  },
 
   // ——— Geometriya ———
   {

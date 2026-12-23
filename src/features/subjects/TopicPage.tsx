@@ -12,7 +12,7 @@ interface TopicPageProps {
   topic: Topic;
 }
 
-/** Mavzu sahifasi: Nazariya, Formulalar, Hisoblagich, Misollar bloklari */
+/** Mavzu sahifasi: Formulalar, Jadval, Eslatmalar, Misollar, Sinab ko'r bloklari */
 export function TopicPage({ subject, chapter, topic }: TopicPageProps) {
   const tools = topic.tools ?? [];
   const [toolId, setToolId] = useState(tools[0]);
@@ -22,11 +22,11 @@ export function TopicPage({ subject, chapter, topic }: TopicPageProps) {
   const formulas = (topic.formulas ?? []).flatMap((id) => FORMULAS.filter((f) => f.id === id));
   const examples = topic.examples ?? [];
 
-  const missing = [
-    theory.length === 0 && 'nazariya',
-    formulas.length === 0 && 'formulalar',
-    examples.length === 0 && 'misollar',
-  ].filter(Boolean) as string[];
+  const table = topic.theoryTable;
+  const tableTitle = table?.caption ?? 'Jadval';
+
+  // "Tez orada" bloki faqat formulalar ham, misollar ham yo'q bo'lganda chiqadi
+  const isEmpty = formulas.length === 0 && examples.length === 0;
 
   const sources = topic.sources ?? [];
   // Darslik bilan tekshirilmaganlik ogohlantirishi faqat o'quv mazmuni bor mavzularda chiqadi
@@ -58,50 +58,6 @@ export function TopicPage({ subject, chapter, topic }: TopicPageProps) {
         </div>
       )}
 
-      {theory.length > 0 && (
-        <section className="block">
-          <h2 className="block__title">Nazariya</h2>
-          <div className="card block__card">
-            {theory.map((p, i) => (
-              <p key={i} className="block__para">
-                {p}
-              </p>
-            ))}
-            {topic.theoryTable && (
-              <div className="table-wrap">
-                <table className="theory-table">
-                  {topic.theoryTable.caption && <caption>{topic.theoryTable.caption}</caption>}
-                  <thead>
-                    <tr>
-                      {topic.theoryTable.head.map((h) => (
-                        <th key={h} scope="col">
-                          {h}
-                        </th>
-                      ))}
-                    </tr>
-                  </thead>
-                  <tbody>
-                    {topic.theoryTable.rows.map((row, i) => (
-                      <tr key={i}>
-                        {row.map((cell, j) =>
-                          j === 0 ? (
-                            <th key={j} scope="row">
-                              {cell}
-                            </th>
-                          ) : (
-                            <td key={j}>{cell}</td>
-                          ),
-                        )}
-                      </tr>
-                    ))}
-                  </tbody>
-                </table>
-              </div>
-            )}
-          </div>
-        </section>
-      )}
-
       {formulas.length > 0 && (
         <section className="block">
           <h2 className="block__title">Formulalar</h2>
@@ -111,9 +67,85 @@ export function TopicPage({ subject, chapter, topic }: TopicPageProps) {
         </section>
       )}
 
+      {table && (
+        <section className="block">
+          <h2 className="block__title">{tableTitle}</h2>
+          <div className="card block__card">
+            <div className="table-wrap">
+              <table className="theory-table" aria-label={tableTitle}>
+                <thead>
+                  <tr>
+                    {table.head.map((h) => (
+                      <th key={h} scope="col">
+                        {h}
+                      </th>
+                    ))}
+                  </tr>
+                </thead>
+                <tbody>
+                  {table.rows.map((row, i) => (
+                    <tr key={i}>
+                      {row.map((cell, j) =>
+                        j === 0 ? (
+                          <th key={j} scope="row">
+                            {cell}
+                          </th>
+                        ) : (
+                          <td key={j}>{cell}</td>
+                        ),
+                      )}
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+      )}
+
+      {theory.length > 0 && (
+        <section className="block">
+          <h2 className="block__title">Eslatmalar</h2>
+          <div className="card block__card">
+            {theory.map((p, i) => (
+              <p key={i} className="block__para">
+                {p}
+              </p>
+            ))}
+          </div>
+        </section>
+      )}
+
+      {examples.length > 0 && (
+        <section className="block">
+          <h2 className="block__title">Misollar</h2>
+          {examples.map((ex, i) => (
+            <article key={i} className="card example">
+              <div className="example__problem">{ex.tex ? <MathView tex={ex.problem} block /> : ex.problem}</div>
+              <div className="example__answer">
+                <span className="example__label">Javob:</span> {ex.tex ? <MathView tex={ex.answer} /> : ex.answer}
+              </div>
+            </article>
+          ))}
+        </section>
+      )}
+
+      {isEmpty && (
+        <div className="soon">
+          <span className="soon__icon" aria-hidden>
+            <LeafIcon />
+          </span>
+          <p className="soon__title">Bu mavzu tez orada qo‘shiladi</p>
+          <p className="soon__text">
+            Formulalar va misollar ustida ishlayapmiz.
+            {activeTool && ' Hozircha pastdagi hisoblagichdan foydalanishingiz mumkin.'}
+          </p>
+        </div>
+      )}
+
       {activeTool && (
         <section className="block">
-          <h2 className="block__title">Hisoblagich</h2>
+          <h2 className="block__title">Sinab ko‘r</h2>
           {tools.length > 1 && (
             <div className="seg seg--full block__seg" role="tablist" aria-label="Hisoblagichni tanlang">
               {tools.map((id) => (
@@ -136,33 +168,6 @@ export function TopicPage({ subject, chapter, topic }: TopicPageProps) {
         </section>
       )}
 
-      {examples.length > 0 && (
-        <section className="block">
-          <h2 className="block__title">Misollar</h2>
-          {examples.map((ex, i) => (
-            <article key={i} className="card example">
-              <div className="example__problem">{ex.tex ? <MathView tex={ex.problem} block /> : ex.problem}</div>
-              <div className="example__answer">
-                <span className="example__label">Javob:</span> {ex.tex ? <MathView tex={ex.answer} /> : ex.answer}
-              </div>
-            </article>
-          ))}
-        </section>
-      )}
-
-      {missing.length > 0 && (
-        <div className="soon">
-          <span className="soon__icon" aria-hidden>
-            <LeafIcon />
-          </span>
-          <p className="soon__title">Bu mavzu tez orada qo‘shiladi</p>
-          <p className="soon__text">
-            {capitalize(joinUz(missing))} ustida ishlayapmiz.
-            {activeTool && ' Hozircha yuqoridagi hisoblagichdan foydalanishingiz mumkin.'}
-          </p>
-        </div>
-      )}
-
       {sources.length > 0 && (
         <section className="block sources">
           <h2 className="block__title">Manbalar</h2>
@@ -181,13 +186,4 @@ export function TopicPage({ subject, chapter, topic }: TopicPageProps) {
       )}
     </div>
   );
-}
-
-function joinUz(items: string[]): string {
-  if (items.length <= 1) return items.join('');
-  return `${items.slice(0, -1).join(', ')} va ${items[items.length - 1]}`;
-}
-
-function capitalize(s: string): string {
-  return s.charAt(0).toUpperCase() + s.slice(1);
 }

@@ -1,5 +1,13 @@
 # O'zgarishlar
 
+## 0.8.0
+
+- Yechuvchi va grafik uchun umumiy ekran klaviaturasi.
+
+## 0.7.3
+
+- Mavzu sahifasi qayta tuzildi: formulalar va jadvallar birinchi, nazariya qisqartirildi.
+
 ## 0.7.2
 
 - Trigonometrik ayniyatlar mavzusi: 11 ta formula kartasi, nazariya, 10 ta misol.

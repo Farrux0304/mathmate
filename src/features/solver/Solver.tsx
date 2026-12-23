@@ -1,28 +1,10 @@
-import { useRef, useState, type FormEvent } from 'react';
+import { useState, type FormEvent } from 'react';
 import { MathView } from '../../components/MathView';
+import { MathKeyboard, solverKeys } from '../../components/MathKeyboard';
 import { useLocalStorage } from '../../hooks/useLocalStorage';
+import { useMathKeyboard } from '../../hooks/useMathKeyboard';
 import { StepFigure } from './Figures';
 import { EXAMPLES, MODE_LABELS, solve, SolveError, type Solution, type SolveMode } from './index';
-
-const HELPER_KEYS: Array<{ label: string; insert: string }> = [
-  { label: 'x', insert: 'x' },
-  { label: 'x²', insert: 'x^2' },
-  { label: '√', insert: '√' },
-  { label: '=', insert: ' = ' },
-  { label: '(', insert: '(' },
-  { label: ')', insert: ')' },
-  { label: '+', insert: ' + ' },
-  { label: '−', insert: ' - ' },
-  { label: '/', insert: '/' },
-];
-
-/** Tengsizlik belgilari — Avto va Tengsizlik rejimlarida ko'rinadi */
-const INEQUALITY_KEYS: Array<{ label: string; insert: string }> = [
-  { label: '>', insert: ' > ' },
-  { label: '<', insert: ' < ' },
-  { label: '≥', insert: ' >= ' },
-  { label: '≤', insert: ' <= ' },
-];
 
 const MODES: SolveMode[] = ['auto', 'linear', 'quadratic', 'inequality', 'sqrt'];
 
@@ -31,7 +13,7 @@ export function Solver() {
   const [mode, setMode] = useLocalStorage<SolveMode>('mathmate.solver.mode', 'auto');
   const [solution, setSolution] = useState<Solution | null>(null);
   const [error, setError] = useState<string | null>(null);
-  const inputRef = useRef<HTMLInputElement>(null);
+  const kb = useMathKeyboard((_id, text) => setInput(text));
 
   const run = (text = input, m = mode) => {
     try {
@@ -43,26 +25,15 @@ export function Solver() {
     }
   };
 
-  const onSubmit = (e: FormEvent) => {
-    e.preventDefault();
+  /** Yechadi va javob ko'rinishi uchun klaviaturani yopadi */
+  const submit = () => {
     run();
+    kb.close();
   };
 
-  const insertAtCursor = (text: string) => {
-    const el = inputRef.current;
-    if (!el) {
-      setInput((v) => v + text);
-      return;
-    }
-    const start = el.selectionStart ?? input.length;
-    const end = el.selectionEnd ?? input.length;
-    const next = input.slice(0, start) + text + input.slice(end);
-    setInput(next);
-    requestAnimationFrame(() => {
-      el.focus();
-      const pos = start + text.length;
-      el.setSelectionRange(pos, pos);
-    });
+  const onSubmit = (e: FormEvent) => {
+    e.preventDefault();
+    submit();
   };
 
   const pickExample = (ex: string) => {
@@ -72,10 +43,6 @@ export function Solver() {
 
   const examples =
     mode === 'auto' ? [EXAMPLES.linear[0], EXAMPLES.quadratic[0], EXAMPLES.inequality[0], EXAMPLES.sqrt[0]] : EXAMPLES[mode];
-  const keys =
-    mode === 'auto' || mode === 'inequality'
-      ? [...HELPER_KEYS.filter((k) => mode === 'auto' || k.label !== '='), ...INEQUALITY_KEYS]
-      : HELPER_KEYS;
   const placeholder =
     mode === 'sqrt' ? 'Masalan: √72' : mode === 'inequality' ? 'Masalan: x^2 - 5x + 6 > 0' : 'Masalan: 3x + 5 = 20';
 
@@ -107,7 +74,6 @@ export function Solver() {
           </label>
           <input
             id="solver-input"
-            ref={inputRef}
             className="text-input mono"
             value={input}
             onChange={(e) => setInput(e.target.value)}
@@ -116,19 +82,14 @@ export function Solver() {
             autoCapitalize="off"
             autoCorrect="off"
             spellCheck={false}
-            inputMode="text"
+            {...kb.fieldProps}
           />
           <button type="submit" className="btn btn--primary">
             Yechish
           </button>
         </form>
 
-        <div className="helper-keys" aria-label="Yordamchi belgilar">
-          {keys.map((k) => (
-            <button key={k.label} type="button" className="helper-key" onClick={() => insertAtCursor(k.insert)}>
-              {k.label}
-            </button>
-          ))}
+        <div className="helper-keys">
           <button type="button" className="helper-key helper-key--danger" onClick={() => setInput('')}>
             Tozalash
           </button>
@@ -143,6 +104,18 @@ export function Solver() {
           ))}
         </div>
       </section>
+
+      <MathKeyboard
+        kb={kb}
+        pages={[
+          {
+            label: '123',
+            aria: 'Belgilar',
+            keys: solverKeys(mode !== 'inequality', mode === 'auto' || mode === 'inequality'),
+          },
+        ]}
+        onEnter={submit}
+      />
 
       {error && (
         <section className="card card--error" role="alert">

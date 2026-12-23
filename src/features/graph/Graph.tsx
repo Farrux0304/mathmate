@@ -1,5 +1,7 @@
 import { useMemo } from 'react';
+import { GRAPH_PAGES, MathKeyboard, separateNames } from '../../components/MathKeyboard';
 import { useLocalStorage } from '../../hooks/useLocalStorage';
+import { useMathKeyboard } from '../../hooks/useMathKeyboard';
 import { compileFunction } from './compile';
 import { GraphCanvas, type Plot } from './GraphCanvas';
 
@@ -14,6 +16,9 @@ interface FnEntry {
   /** Rang raqami: 1, 2 yoki 3 → CSS o'zgaruvchisi --plot-N */
   color: number;
 }
+
+/** Input id'si: FIELD_PREFIX + funksiya id'si */
+const FIELD_PREFIX = 'fn-';
 
 const newId = () => Math.random().toString(36).slice(2, 9);
 
@@ -43,11 +48,16 @@ export function Graph() {
 
   const update = (id: string, expr: string) => setFns((list) => list.map((f) => (f.id === id ? { ...f, expr } : f)));
 
-  const remove = (id: string) =>
+  // Klaviatura input id'sini ("fn-…") biladi — undan funksiya id'sini olamiz
+  const kb = useMathKeyboard((inputId, text) => update(inputId.slice(FIELD_PREFIX.length), text));
+
+  const remove = (id: string) => {
+    if (kb.activeId === FIELD_PREFIX + id) kb.close();
     setFns((list) => {
       const next = list.filter((f) => f.id !== id);
       return next.length ? next : [{ id: newId(), expr: '', color: 1 }];
     });
+  };
 
   const add = (expr = '') =>
     setFns((list) => (list.length >= MAX_FUNCTIONS ? list : [...list, { id: newId(), expr, color: freeColor(list) }]));
@@ -78,11 +88,11 @@ export function Graph() {
             <li key={entry.id} className="fn-row">
               <div className="fn-row__main">
                 <span className="fn-row__dot" style={{ background: `var(--plot-${entry.color})` }} aria-hidden />
-                <label className="fn-row__label mono" htmlFor={`fn-${entry.id}`}>
+                <label className="fn-row__label mono" htmlFor={FIELD_PREFIX + entry.id}>
                   y =
                 </label>
                 <input
-                  id={`fn-${entry.id}`}
+                  id={FIELD_PREFIX + entry.id}
                   className={`text-input mono fn-row__input${result && !result.ok ? ' is-invalid' : ''}`}
                   value={entry.expr}
                   onChange={(e) => update(entry.id, e.target.value)}
@@ -91,6 +101,7 @@ export function Graph() {
                   autoCapitalize="off"
                   autoCorrect="off"
                   spellCheck={false}
+                  {...kb.fieldProps}
                 />
                 <button
                   type="button"
@@ -121,10 +132,11 @@ export function Graph() {
         </div>
 
         <p className="muted small graph__syntax">
-          Belgilar: <code>^</code> daraja, <code>sqrt()</code> ildiz, <code>sin cos tan</code>, <code>log</code> (ln),{' '}
-          <code>abs()</code> modul, <code>pi</code>. Ko‘paytirish belgisini tushirish mumkin: <code>2x</code>.
+          Ko‘paytirish belgisini tushirish mumkin: <code>2x</code>.
         </p>
       </section>
+
+      <MathKeyboard kb={kb} pages={GRAPH_PAGES} onEnter={kb.close} prepare={separateNames} />
     </div>
   );
 }

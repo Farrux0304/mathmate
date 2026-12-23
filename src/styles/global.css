@@ -851,6 +851,93 @@ code {
   color: var(--accent);
 }
 
+/* ============ Ekran klaviaturasi (yechuvchi va grafik) ============ */
+/*
+ * Klaviatura sahifa ustiga chiqmaydi, balki .app ichida pastdan joy oladi:
+ * .app-main qisqaradi, shuning uchun fokusdagi input doim klaviatura tepasida ko'rinadi.
+ */
+.app--kb .app-main {
+  padding-bottom: 20px;
+}
+.app--kb .text-input {
+  /* Pastda xato xabari uchun ham joy qolsin */
+  scroll-margin: 12px 0 44px;
+}
+.math-kb {
+  --row-h: clamp(44px, 6.4dvh, 54px);
+  --key-gap: 4px;
+  padding: 4px 6px calc(6px + var(--safe-bottom));
+  background: var(--surface);
+  border-top: 1px solid var(--border);
+  border-radius: 18px 18px 0 0;
+  box-shadow: 0 -6px 24px rgba(92, 64, 34, 0.08);
+  animation: math-kb-in 0.2s var(--ease);
+}
+@keyframes math-kb-in {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+}
+.math-kb__head {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  margin-bottom: 4px;
+}
+.math-kb__head .seg {
+  padding: 0;
+}
+.math-kb__head .seg button,
+.math-kb__btn {
+  min-width: 48px;
+  height: 44px;
+  padding: 0 8px;
+  border-radius: 10px;
+  font-size: calc(0.8rem / var(--text-zoom, 1));
+  font-weight: 600;
+  white-space: nowrap;
+}
+.math-kb__head .seg button.is-active {
+  background: var(--accent-soft);
+}
+.math-kb__btn {
+  color: var(--accent);
+}
+.math-kb__system {
+  margin-left: auto;
+  color: var(--text-2);
+}
+.math-kb__system.is-active {
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+.math-kb__grid {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  grid-auto-rows: var(--row-h);
+  gap: var(--key-gap);
+}
+/* "Yechish" bitta ustunga ham sig'sin */
+.math-kb .key--enter .key__label {
+  font-size: min(1.1rem, 44cqh / var(--text-zoom, 1), 22cqw / var(--text-zoom, 1));
+}
+
+/* Yotiq holat: balandlik kam — sarlavha yashirinadi, qatorlar pasayadi */
+@media (max-height: 500px) and (orientation: landscape) {
+  .app--kb .app-header {
+    display: none;
+  }
+  .math-kb {
+    --row-h: 34px;
+    --key-gap: 3px;
+  }
+  .math-kb__head .seg button,
+  .math-kb__btn {
+    height: 32px;
+  }
+}
+
 /* ============ Yechim ============ */
 .solver__form {
   display: flex;
@@ -2119,7 +2206,6 @@ code {
 }
 
 .table-wrap {
-  margin-top: 16px;
   overflow-x: auto;
 }
 .theory-table {
@@ -2128,12 +2214,6 @@ code {
   border-spacing: 0;
   font-size: 0.9rem;
   line-height: 1.4;
-}
-.theory-table caption {
-  margin-bottom: 8px;
-  text-align: left;
-  font-weight: 700;
-  color: var(--subj-ink);
 }
 .theory-table th,
 .theory-table td {
@@ -2155,7 +2235,6 @@ code {
 }
 .theory-table tbody th {
   font-weight: 700;
-  white-space: nowrap;
   color: var(--subj-ink);
 }
 .theory-table tbody tr:last-child th,
