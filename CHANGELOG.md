@@ -1,5 +1,16 @@
 # O'zgarishlar
 
+## 0.9.0
+
+- Yangi tuzilma: fan, bob va sinf o‘rniga qidiruv va bo‘limlar. Mavzular yassi ro‘yxatda, har biri bitta bo‘limga tegishli.
+- Bosh ekran ("Qidiruv"): oflayn qidiruv, bo‘limlar, yangi qo‘shilgan mavzular va hisoblagichlar.
+- Qidiruv apostroflarning barcha turini, kirill yozuvini, so‘z boshini va 1–2 harfli xatolarni tushunadi. Formula bosilsa, mavzu sahifasi shu kartada ochiladi.
+- Tenglama va tengsizlik yechuvchi mustaqil sahifada ham ochiladi.
+- Fikr bildirish tugmalari (havola `src/config.ts` da; bo‘sh bo‘lsa ko‘rinmaydi). Tashqi havolalar telefonda `@capacitor/browser` orqali ochiladi.
+- Geometriya va Fizika vaqtincha yashirildi (`src/content/index.ts` dagi `ENABLED_SUBJECTS`).
+- "Barcha formulalar" ekrani olib tashlandi: formulalar endi qidiruvdan topiladi.
+- Yangi tekshiruv: `npm run check:search`.
+
 ## 0.8.1
 
 - Kalkulyator: ctg, arcsin, arccos, arctg, |x| va n! qo'shildi ("2nd" tugmasi), yozuvlar maktabdagidek: tg, ctg, lg, ln.

@@ -1,19 +1,21 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
+import { FeedbackButton, hasFeedback } from '../../components/FeedbackButton';
 import { ExternalLinkIcon, InfoIcon, LeafIcon } from '../../components/icons';
 import { MathView } from '../../components/MathView';
-import { KIND_LABELS, type Chapter, type Subject, type Topic } from '../../content';
+import { getCategory, KIND_LABELS, type Topic } from '../../content';
+import { openExternal } from '../../utils/openExternal';
 import { FORMULAS } from '../formulas/data';
 import { FormulaCard } from '../formulas/FormulaCard';
-import { KIND_ICONS, splitChapterTitle, TOOLS } from './meta';
+import { KIND_ICONS, TOOLS } from './meta';
 
 interface TopicPageProps {
-  subject: Subject;
-  chapter: Chapter;
   topic: Topic;
+  /** Qidiruvdan formula tanlangan bo'lsa — sahifa shu kartada ochiladi */
+  formulaId?: string;
 }
 
 /** Mavzu sahifasi: Formulalar, Jadval, Eslatmalar, Misollar, Sinab ko'r bloklari */
-export function TopicPage({ subject, chapter, topic }: TopicPageProps) {
+export function TopicPage({ topic, formulaId }: TopicPageProps) {
   const tools = topic.tools ?? [];
   const [toolId, setToolId] = useState(tools[0]);
   const activeTool = tools.includes(toolId) ? toolId : tools[0];
@@ -29,19 +31,31 @@ export function TopicPage({ subject, chapter, topic }: TopicPageProps) {
   const isEmpty = formulas.length === 0 && examples.length === 0;
 
   const sources = topic.sources ?? [];
-  // Darslik bilan tekshirilmaganlik ogohlantirishi faqat o'quv mazmuni bor mavzularda chiqadi
+  // Tekshirilmaganlik ogohlantirishi faqat o'quv mazmuni bor mavzularda chiqadi
   const hasContent = theory.length > 0 || formulas.length > 0 || examples.length > 0;
   const showUnverified = hasContent && !topic.verified;
 
   const KindIcon = KIND_ICONS[topic.kind];
-  const { label, name } = splitChapterTitle(chapter.title);
+  const category = getCategory(topic.category);
+
+  useEffect(() => {
+    if (!formulaId) return;
+    let cancelled = false;
+    const reveal = () => {
+      if (!cancelled) document.getElementById(`formula-${formulaId}`)?.scrollIntoView({ block: 'start' });
+    };
+    reveal();
+    // KaTeX shriftlari yuklangach yuqoridagi kartalar balandligi o'zgaradi — joyini yana bir marta to'g'rilaymiz
+    if (document.fonts.status === 'loading') void document.fonts.ready.then(reveal);
+    return () => {
+      cancelled = true;
+    };
+  }, [formulaId]);
 
   return (
-    <div className={`topic subj--${subject.id}`}>
+    <div className={`topic subj--${category.subject}`}>
       <header className="topic__hero">
-        <span className="topic__crumb">
-          {subject.title} · {label ?? name}
-        </span>
+        <span className="topic__crumb">{category.title}</span>
         <h1 className="topic__title">{topic.title}</h1>
         {topic.kind !== 'topic' && (
           <span className="kind-badge kind-badge--lg">
@@ -54,7 +68,7 @@ export function TopicPage({ subject, chapter, topic }: TopicPageProps) {
       {showUnverified && (
         <div className="notice" role="note">
           <InfoIcon className="notice__icon" />
-          <span>Bu mavzu hali darslik bilan tekshirilmagan</span>
+          <span>Bu mavzu hali to‘liq tekshirilmagan</span>
         </div>
       )}
 
@@ -62,7 +76,7 @@ export function TopicPage({ subject, chapter, topic }: TopicPageProps) {
         <section className="block">
           <h2 className="block__title">Formulalar</h2>
           {formulas.map((f) => (
-            <FormulaCard key={f.id} formula={f} />
+            <FormulaCard key={f.id} formula={f} highlighted={f.id === formulaId} />
           ))}
         </section>
       )}
@@ -174,7 +188,16 @@ export function TopicPage({ subject, chapter, topic }: TopicPageProps) {
           <ul className="sources__list">
             {sources.map((src) => (
               <li key={src.url} className="sources__item">
-                <a href={src.url} target="_blank" rel="noopener noreferrer" className="sources__link">
+                <a
+                  href={src.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="sources__link"
+                  onClick={(e) => {
+                    e.preventDefault();
+                    openExternal(src.url);
+                  }}
+                >
                   <span>{src.title}</span>
                   <ExternalLinkIcon className="sources__icon" />
                 </a>
@@ -183,6 +206,13 @@ export function TopicPage({ subject, chapter, topic }: TopicPageProps) {
             ))}
           </ul>
         </section>
+      )}
+
+      {hasFeedback && (
+        <div className="feedback">
+          <p className="feedback__text">Xato topdingizmi yoki taklifingiz bormi?</p>
+          <FeedbackButton />
+        </div>
       )}
     </div>
   );

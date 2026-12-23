@@ -1057,12 +1057,6 @@ code {
 }
 
 /* ============ Formulalar ============ */
-.formulas {
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-}
-
 .search {
   position: relative;
 }
@@ -1077,22 +1071,14 @@ code {
   padding-left: 38px;
 }
 
-.formula-group {
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
+/* Qidiruvdan tanlangan formula */
+.formula {
+  scroll-margin-top: 8px;
 }
-.formula-group .section-title {
-  margin: 6px 4px 0;
-  color: var(--accent);
-  text-transform: uppercase;
-  letter-spacing: 0.06em;
-  font-size: 0.8rem;
+.formula.is-highlighted {
+  border-color: var(--subj, var(--accent));
+  box-shadow: 0 0 0 2px var(--subj-soft, var(--accent-soft));
 }
-.formula-group .card + .card {
-  margin-top: 0;
-}
-
 .formula__name {
   margin: 0;
   font-size: 1rem;
@@ -1701,207 +1687,166 @@ code {
   --subj-ink: var(--physics-ink);
 }
 
-/* ============ Fanlar sahifasi ============ */
-.subjects {
+/* ============ Bosh sahifa: qidiruv va bo'limlar ============ */
+.home {
   display: flex;
   flex-direction: column;
-  gap: 16px;
+  gap: 24px;
   padding-top: 4px;
 }
-.subjects__lead {
-  margin: 4px 4px 6px;
-  font-size: 1.45rem;
-  font-weight: 700;
-  line-height: 1.25;
+.search--lg .search__icon {
+  left: 16px;
+  color: var(--accent);
+  pointer-events: none;
+}
+.search--lg .search__input {
+  height: 58px;
+  padding: 0 52px 0 50px;
+  border-radius: 20px;
+  background: var(--surface);
+  box-shadow: var(--shadow);
+  text-overflow: ellipsis;
+}
+/* Bo'sh maydonda "×" yo'q — yozuv 360 px ekranda ham to'liq sig'adi */
+.search--lg .search__input:placeholder-shown {
+  padding-right: 10px;
+}
+.search--lg .search__input::placeholder {
+  font-size: 0.94em;
+}
+/* O'zimizning "×" tugmamiz bor — brauzerniki yashiriladi */
+.search__input::-webkit-search-cancel-button {
+  display: none;
+}
+.search__clear {
+  position: absolute;
+  right: 7px;
+  top: 7px;
+  width: 44px;
+  height: 44px;
+  border-radius: 14px;
+  color: var(--text-2);
+  font-size: 1.5rem;
+  line-height: 1;
+}
+.search__clear:active {
+  background: var(--surface-2);
 }
 
-.subject-card {
+.category-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+.category-card {
   display: flex;
-  align-items: center;
-  gap: 16px;
-  width: 100%;
-  padding: 22px 18px 22px 20px;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+  padding: 14px;
   text-align: left;
   background: var(--surface);
   border: 1px solid var(--border);
-  border-radius: 20px;
+  border-radius: 18px;
   box-shadow: var(--shadow);
-  position: relative;
-  overflow: hidden;
   transition: transform 0.25s var(--ease), box-shadow 0.25s var(--ease);
 }
-.subject-card::before {
-  content: '';
-  position: absolute;
-  inset: 0 auto 0 0;
-  width: 6px;
-  background: var(--subj);
-}
-.subject-card:hover {
+.category-card:hover {
   box-shadow: var(--shadow-lg);
 }
-.subject-card:active {
-  transform: scale(0.985);
+.category-card:active {
+  transform: scale(0.98);
 }
-.subject-card__icon {
-  flex-shrink: 0;
-  width: 58px;
-  height: 58px;
-  border-radius: 18px;
+.category-card__glyph {
   display: grid;
   place-items: center;
+  min-width: 44px;
+  height: 40px;
+  margin-bottom: 6px;
+  padding: 0 10px;
+  border-radius: 13px;
   background: var(--subj-soft);
   color: var(--subj-ink);
-}
-.subject-card__icon svg {
-  width: 30px;
-  height: 30px;
-}
-.subject-card__body {
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
-  min-width: 0;
-  flex: 1;
-}
-.subject-card__title {
-  font-size: 1.3rem;
-  font-weight: 700;
-  line-height: 1.2;
-}
-.subject-card__desc {
-  color: var(--text-2);
-  font-size: 0.92rem;
-  line-height: 1.4;
-}
-.subject-card__count {
-  margin-top: 6px;
-  align-self: flex-start;
-  padding: 3px 10px;
-  border-radius: 999px;
-  background: var(--subj-soft);
-  color: var(--subj-ink);
-  font-size: 0.8rem;
   font-weight: 700;
 }
-.subject-card__chevron {
-  flex-shrink: 0;
-  color: var(--text-2);
-  opacity: 0.6;
-}
-
-.soft-link {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  width: 100%;
-  margin-top: 4px;
-  padding: 16px 18px;
-  border-radius: 18px;
-  background: var(--surface-2);
-  color: var(--text);
-  font-weight: 600;
-  text-align: left;
-  transition: background 0.25s var(--ease);
-}
-.soft-link:hover {
-  background: var(--accent-soft);
-}
-.soft-link span {
-  flex: 1;
-}
-.soft-link__icon {
-  color: var(--accent);
-}
-.soft-link__chevron {
-  color: var(--text-2);
-  opacity: 0.6;
-}
-
-/* ============ Fan sahifasi: boblar ============ */
-.subject {
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-}
-.subject__desc {
-  margin: 0 4px 6px;
-  color: var(--text-2);
-}
-
-.chapter {
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: 18px;
-  box-shadow: var(--shadow);
-  overflow: hidden;
-}
-.chapter__head {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  width: 100%;
-  padding: 18px 18px;
-  text-align: left;
-}
-.chapter__text {
-  display: flex;
-  flex-direction: column;
-  gap: 2px;
-  flex: 1;
-  min-width: 0;
-}
-.chapter__label {
-  color: var(--subj-ink);
-  font-size: 0.8rem;
+.category-card__title {
+  max-width: 100%;
   font-weight: 700;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
+  line-height: 1.3;
+  overflow-wrap: break-word;
 }
-.chapter__name {
-  font-size: 1.05rem;
-  font-weight: 700;
-  line-height: 1.35;
-}
-.chapter__count {
+.category-card__count {
   color: var(--text-2);
   font-size: 0.85rem;
 }
-.chapter__chevron {
-  flex-shrink: 0;
-  width: 34px;
-  height: 34px;
-  padding: 6px;
-  border-radius: 12px;
-  background: var(--subj-soft);
-  color: var(--subj-ink);
-  transition: transform 0.35s var(--ease);
-}
-.chapter.is-open .chapter__chevron {
-  transform: rotate(180deg);
-}
 
-/* Silliq ochilish: grid satri 0fr → 1fr */
-.chapter__panel {
+.quick-tools {
   display: grid;
-  grid-template-rows: 0fr;
-  transition: grid-template-rows 0.35s var(--ease);
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
 }
-.chapter.is-open .chapter__panel {
-  grid-template-rows: 1fr;
+.quick-tool {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  padding: 14px 4px;
+  border-radius: 16px;
+  background: var(--surface-2);
+  font-size: 0.85rem;
+  font-weight: 600;
 }
-.chapter__inner {
-  min-height: 0;
-  overflow: hidden;
+.quick-tool svg {
+  color: var(--accent);
+}
+.quick-tool:active {
+  background: var(--accent-soft);
+}
+.home__footer {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
 }
 
+.feedback {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  text-align: center;
+}
+.feedback__text {
+  margin: 0;
+  color: var(--text-2);
+}
+.feedback-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 0 18px;
+  border-radius: 14px;
+  background: var(--accent-soft);
+  color: var(--accent);
+  font-weight: 700;
+}
+.soon .feedback-btn {
+  margin-top: 10px;
+}
+
+/* ============ Mavzular ro'yxati ============ */
 .topic-list {
   list-style: none;
   margin: 0;
-  padding: 0 10px 10px;
+  padding: 6px;
   display: flex;
   flex-direction: column;
-  gap: 4px;
+  gap: 2px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  box-shadow: var(--shadow);
 }
 .topic-row {
   display: flex;
@@ -1919,39 +1864,36 @@ code {
 }
 .topic-row__icon {
   flex-shrink: 0;
-  width: 32px;
-  height: 32px;
-  border-radius: 11px;
+  min-width: 38px;
+  height: 36px;
+  border-radius: 12px;
   display: grid;
   place-items: center;
+  background: var(--subj-soft);
   color: var(--subj-ink);
 }
 .topic-row__icon svg {
-  width: 18px;
-  height: 18px;
+  width: 20px;
+  height: 20px;
 }
-.topic-row:not(.topic-row--topic) .topic-row__icon {
-  background: var(--subj-soft);
-}
-.topic-row--topic .topic-row__icon {
-  color: var(--subj);
+.glyph {
+  font-size: 0.85rem;
+  font-weight: 700;
 }
 .topic-row__body {
   display: flex;
   flex-direction: column;
-  gap: 6px;
+  gap: 2px;
   flex: 1;
   min-width: 0;
 }
 .topic-row__title {
-  font-size: 0.98rem;
-  line-height: 1.4;
+  font-weight: 600;
+  line-height: 1.35;
 }
 .topic-row__meta {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 6px;
+  color: var(--text-2);
+  font-size: 0.85rem;
 }
 .topic-row__chevron {
   flex-shrink: 0;
@@ -1979,19 +1921,6 @@ code {
 .kind-badge--lg {
   padding: 5px 12px;
   font-size: 0.85rem;
-}
-.tool-badge {
-  display: inline-grid;
-  place-items: center;
-  width: 24px;
-  height: 24px;
-  border-radius: 8px;
-  background: var(--surface-2);
-  color: var(--text-2);
-}
-.tool-badge svg {
-  width: 15px;
-  height: 15px;
 }
 
 /* ============ Mavzu sahifasi ============ */
@@ -2290,7 +2219,7 @@ code {
   white-space: normal;
 }
 
-/* Fanlar sahifasi pastidagi versiya yozuvi */
+/* Bosh sahifa pastidagi versiya yozuvi */
 .app-version {
   margin: 4px 0 0;
   text-align: center;

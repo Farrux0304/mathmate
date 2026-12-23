@@ -1,10 +1,10 @@
-import { useEffect, useRef } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { BottomNav } from './components/BottomNav';
 import { Header } from './components/Header';
 import { KEYBOARD_SLOT_ID } from './components/MathKeyboard';
+import { Browse, screenKey, screenSubject, screenTitle } from './features/browse/Browse';
+import { useBrowseNav } from './features/browse/nav';
 import { TABS, type TabId } from './features/registry';
-import { useSubjectsNav } from './features/subjects/nav';
-import { screenKey, screenSubject, screenTitle, Subjects } from './features/subjects/Subjects';
 import { useLocalStorage } from './hooks/useLocalStorage';
 import { closeKeyboard, useKeyboardOpen } from './hooks/useMathKeyboard';
 import { useBackButton } from './hooks/useNative';
@@ -12,38 +12,48 @@ import { useTheme } from './hooks/useTheme';
 
 export default function App() {
   const { theme, toggle } = useTheme();
-  const [storedTab, setTab] = useLocalStorage<TabId>('mathmate.tab', 'subjects');
-  const { screen, open, back } = useSubjectsNav();
+  const [storedTab, setTab] = useLocalStorage<TabId>('mathmate.tab', 'search');
+  const { screen, open, back } = useBrowseNav();
+  /** Qidiruv matni shu yerda: natijadan sahifaga o'tib qaytganda saqlanib qoladi */
+  const [query, setQuery] = useState('');
   const keyboardOpen = useKeyboardOpen();
   const mainRef = useRef<HTMLElement>(null);
 
-  // Eski versiyadagi bo'limlar (solver, geometry, ...) endi menyuda yo'q — Fanlar ochiladi
+  // Eski versiyadagi bo'limlar (subjects, solver, geometry, ...) endi menyuda yo'q — Qidiruv ochiladi
   const active = TABS.find((t) => t.id === storedTab) ?? TABS[0];
-  const inSubjects = active.id === 'subjects';
-  const viewKey = inSubjects ? `subjects:${screenKey(screen)}` : active.id;
+  const inSearch = active.id === 'search';
+  const viewKey = inSearch ? `search:${screenKey(screen)}` : active.id;
 
-  // Yangi ekran har doim tepadan boshlanadi
+  // Yangi ekran tepadan boshlanadi; formula tanlangan bo'lsa, joyini TopicPage o'zi topadi
+  const opensAtFormula = inSearch && screen.name === 'topic' && !!screen.formulaId;
   useEffect(() => {
-    mainRef.current?.scrollTo({ top: 0 });
-  }, [viewKey]);
+    if (!opensAtFormula) mainRef.current?.scrollTo({ top: 0 });
+  }, [viewKey, opensAtFormula]);
 
   const selectTab = (id: TabId) => {
-    // Fanlar ochiq turganda unga yana bosilsa — Fanlar bosh sahifasiga qaytadi
-    if (id === 'subjects' && inSubjects && screen.name !== 'home') open({ name: 'home' });
+    // Qidiruv ochiq turganda unga yana bosilsa — bosh sahifa bo'sh qidiruv bilan ochiladi
+    if (id === 'search' && inSearch) {
+      setQuery('');
+      if (screen.name !== 'home') open({ name: 'home' });
+    }
     setTab(id);
   };
 
   // Telefonning "orqaga" tugmasi: avval ekran klaviaturasi yopiladi, keyin:
-  // Fanlar ichida bir pog'ona orqaga, Kalkulyator/Grafik'dan — Fanlar'ga,
-  // Fanlar bosh sahifasida — ilovani yopish (false qaytaramiz)
+  // Kalkulyator/Grafik'dan — Qidiruv'ga, Qidiruv ichida — bir pog'ona orqaga,
+  // bosh sahifada — avval qidiruv matni tozalanadi, u bo'sh bo'lsa ilova yopiladi (false qaytaramiz)
   useBackButton(() => {
     if (closeKeyboard()) return true;
-    if (!inSubjects) {
-      setTab('subjects');
+    if (!inSearch) {
+      setTab('search');
       return true;
     }
     if (screen.name !== 'home') {
       back();
+      return true;
+    }
+    if (query) {
+      setQuery('');
       return true;
     }
     return false;
@@ -54,15 +64,19 @@ export default function App() {
   return (
     <div className={`app${active.fitScreen ? ' app--fit' : ''}${keyboardOpen ? ' app--kb' : ''}`}>
       <Header
-        title={inSubjects ? screenTitle(screen) : active.title}
+        title={inSearch ? screenTitle(screen) : active.title}
         theme={theme}
         onToggleTheme={toggle}
-        onBack={inSubjects && screen.name !== 'home' ? back : undefined}
-        subject={inSubjects ? screenSubject(screen) : undefined}
+        onBack={inSearch && screen.name !== 'home' ? back : undefined}
+        subject={inSearch ? screenSubject(screen) : undefined}
       />
       <main className="app-main" ref={mainRef}>
         <div className="view" key={viewKey}>
-          {inSubjects ? <Subjects screen={screen} open={open} /> : ActiveComponent && <ActiveComponent />}
+          {inSearch ? (
+            <Browse screen={screen} open={open} onOpenTab={setTab} query={query} onQuery={setQuery} />
+          ) : (
+            ActiveComponent && <ActiveComponent />
+          )}
         </div>
       </main>
       {/* Ekran klaviaturasi shu yerga chiziladi (MathKeyboard) — ochiqligida pastki menyu yashirinadi */}

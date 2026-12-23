@@ -11,7 +11,7 @@ npm run dev      # so'ng brauzerda http://localhost:5173 ni oching
 
 `npm run build` — tekshiruv va `dist/` papkaga tayyor build (keyinchalik Capacitor shu papkadan foydalanadi).
 
-`npm run check` — tengsizlik yechuvchisi sinovlari (`scripts/check-inequalities.ts`). Har bir javob kutilgan matn bilan aynan solishtiriladi va sinov nuqtalarida tekshiriladi; xato bo'lsa buyruq muvaffaqiyatsiz tugaydi.
+`npm run check` — uchta sinov: tengsizlik yechuvchisi (`check:inequalities`), kalkulyator (`check:calculator`) va qidiruv (`check:search`). Xato bo'lsa buyruq muvaffaqiyatsiz tugaydi.
 
 ## Android APK yasash
 
@@ -25,34 +25,41 @@ Versiya faqat `package.json` dagi `version` da yoziladi (`npm version 0.7.1 --no
 
 ## Tuzilma
 
-Pastki menyu: **Fanlar**, **Kalkulyator**, **Grafik**. Fanlar → fan (Algebra, Geometriya, Fizika) → boblar → mavzu.
-Mavzu sahifasida bloklar: Nazariya, Formulalar, Hisoblagich, Misollar. Mazmuni yo'q bloklar o'rniga "Bu mavzu tez orada qo'shiladi" xabari chiqadi.
+Pastki menyu: **Qidiruv**, **Kalkulyator**, **Grafik**. Qidiruv → bo'lim yoki qidiruv natijasi → mavzu.
+Mavzu sahifasida bloklar: Formulalar, Jadval, Eslatmalar, Misollar, Sinab ko'r, Manbalar.
 
 ```
 src/
-  content/         fanlar kontenti: algebra.ts, geometry.ts, physics.ts, types.ts
-  components/      umumiy UI: Header, BottomNav, MathView (KaTeX), ikonlar
-  hooks/           useTheme (qorong'i/yorug'), useLocalStorage
+  config.ts        FEEDBACK_URL — fikr bildirish havolasi (bo'sh bo'lsa tugmalar ko'rinmaydi)
+  content/         mavzular: algebra.ts, bo'limlar: categories.ts, yoqilgan fanlar: index.ts (ENABLED_SUBJECTS)
+                   geometry.ts va physics.ts — hozircha yashirilgan
+  components/      umumiy UI: Header, BottomNav, MathView (KaTeX), FeedbackButton, ikonlar
+  hooks/           useTheme (qorong'i/yorug'), useLocalStorage, useMathKeyboard, useNative
+  utils/           math.ts, openExternal.ts (tashqi havolalarni ochish)
   features/
     registry.ts    pastki menyu (3 ta bo'lim)
-    subjects/      Fanlar, Fan va Mavzu sahifalari, navigatsiya (nav.ts), hisoblagichlar xaritasi (meta.tsx)
+    browse/        bosh sahifa, bo'lim va mavzu sahifalari, navigatsiya (nav.ts), hisoblagichlar xaritasi (meta.tsx)
+    search/        oflayn qidiruv (search.ts) va hisoblagichlar ro'yxati (calculators.ts)
     calculator/    ilmiy kalkulyator
     graph/         funksiya grafigi
-    solver/        tenglama yechuvchi (mavzular ichidan ochiladi)
-    geometry/      planimetriya shakllari (mavzular ichidan ochiladi)
-    physics/       fizika hisoblagichi (mavzular ichidan ochiladi)
-    formulas/      formulalar ma'lumoti, FormulaCard, "Barcha formulalar" ekrani
+    solver/        tenglama va tengsizlik yechuvchi (mustaqil sahifa va mavzular ichida)
+    geometry/      planimetriya shakllari (hozircha yashirilgan)
+    physics/       fizika hisoblagichi (hozircha yashirilgan)
+    formulas/      formulalar ma'lumoti va FormulaCard
 ```
 
 ## Yangi mavzu qo'shish
 
-Faqat `src/content/<fan>.ts` faylidagi kerakli bobga yozuv qo'shing — kod o'zgarmaydi:
+`src/content/algebra.ts` dagi ro'yxatga yozuv qo'shing — kod o'zgarmaydi:
 
 ```ts
 {
-  id: 'yangi-mavzu',            // fan ichida takrorlanmas
+  id: 'yangi-mavzu',            // takrorlanmas
   title: 'Mavzu nomi',
   kind: 'topic',                // 'topic' | 'problems' | 'lab' | 'project'
+  category: 'tenglamalar',      // src/content/categories.ts dagi bo'lim
+  addedAt: '2026-12-31',        // qo'shilgan sana ("Yangi qo'shilganlar" uchun)
+  keywords: ['sinonim'],        // qidiruv uchun so'zlar
   tools: ['graph'],             // ixtiyoriy: 'solver' | 'graph' | 'geometry' | 'physics'
   physicsTopics: ['newton'],    // ixtiyoriy: fizika hisoblagichidagi bo'limlar
   formulas: ['pythagoras'],     // ixtiyoriy: features/formulas/data.ts dagi id lar
@@ -60,6 +67,6 @@ Faqat `src/content/<fan>.ts` faylidagi kerakli bobga yozuv qo'shing — kod o'zg
   examples: [{ problem: '...', answer: '...' }], // ixtiyoriy
   theoryTable: { head: [...], rows: [[...]] },    // ixtiyoriy: nazariya ostidagi jadval
   sources: [{ title: '...', url: 'https://...' }], // ixtiyoriy: sahifa pastidagi "Manbalar"
-  verified: true,               // darslik bilan tekshirilgach; yo'q/false bo'lsa ogohlantirish chiqadi
+  verified: true,               // to'liq tekshirilgach; yo'q/false bo'lsa ogohlantirish chiqadi
 }
 ```

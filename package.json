@@ -1,7 +1,7 @@
 {
   "name": "mathmate",
   "private": true,
-  "version": "0.8.1",
+  "version": "0.9.0",
   "type": "module",
   "scripts": {
     "dev": "vite",
@@ -10,13 +10,15 @@
     "typecheck": "tsc --noEmit",
     "android:sync": "npm run build && npx cap sync android",
     "android:apk": "npm run android:sync && node scripts/android-apk.mjs",
-    "check": "npm run check:inequalities && npm run check:calculator",
+    "check": "npm run check:inequalities && npm run check:calculator && npm run check:search",
     "check:inequalities": "rolldown scripts/check-inequalities.ts --file node_modules/.cache/mathmate/check-inequalities.mjs --format esm --platform node --log-level warn && node node_modules/.cache/mathmate/check-inequalities.mjs",
-    "check:calculator": "rolldown scripts/check-calculator.ts --file node_modules/.cache/mathmate/check-calculator.mjs --format esm --platform node --log-level warn && node node_modules/.cache/mathmate/check-calculator.mjs"
+    "check:calculator": "rolldown scripts/check-calculator.ts --file node_modules/.cache/mathmate/check-calculator.mjs --format esm --platform node --log-level warn && node node_modules/.cache/mathmate/check-calculator.mjs",
+    "check:search": "rolldown scripts/check-search.ts --file node_modules/.cache/mathmate/check-search.mjs --format esm --platform node --log-level warn && node node_modules/.cache/mathmate/check-search.mjs"
   },
   "dependencies": {
     "@capacitor/android": "^9.2.0",
     "@capacitor/app": "^9.0.2",
+    "@capacitor/browser": "^9.0.3",
     "@capacitor/core": "^9.2.0",
     "@capacitor/status-bar": "^9.0.2",
     "katex": "^0.19.1",

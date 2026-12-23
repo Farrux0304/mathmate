@@ -1,12 +1,13 @@
 import { useCallback, useEffect, useState } from 'react';
-import { findTopic, getSubject, type SubjectId } from '../../content';
+import { findTopic, VISIBLE_CATEGORIES, type CategoryId } from '../../content';
 
-/** Fanlar bo'limi ichidagi ekranlar */
+/** "Qidiruv" bo'limi ichidagi ekranlar */
 export type Screen =
   | { name: 'home' }
-  | { name: 'subject'; subjectId: SubjectId }
-  | { name: 'topic'; subjectId: SubjectId; topicId: string }
-  | { name: 'formulas' };
+  | { name: 'category'; categoryId: CategoryId }
+  /** formulaId berilsa, sahifa shu formula kartasida ochiladi */
+  | { name: 'topic'; topicId: string; formulaId?: string }
+  | { name: 'solver' };
 
 interface HistoryState {
   mathmate: true;
@@ -17,10 +18,19 @@ interface HistoryState {
 
 const HOME: Screen = { name: 'home' };
 
+/** Brauzer tarixida eski versiya ekranlari yoki yashirilgan mavzular qolgan bo'lishi mumkin */
 function isValid(screen: Screen): boolean {
-  if (screen.name === 'subject') return !!getSubject(screen.subjectId);
-  if (screen.name === 'topic') return !!findTopic(screen.subjectId, screen.topicId);
-  return true;
+  switch (screen.name) {
+    case 'home':
+    case 'solver':
+      return true;
+    case 'category':
+      return VISIBLE_CATEGORIES.some((c) => c.id === screen.categoryId);
+    case 'topic':
+      return !!findTopic(screen.topicId);
+    default:
+      return false;
+  }
 }
 
 function readState(): HistoryState | null {
@@ -30,15 +40,15 @@ function readState(): HistoryState | null {
 
 /** Bir pog'ona yuqoridagi ekran */
 function parentOf(screen: Screen): Screen {
-  if (screen.name === 'topic') return { name: 'subject', subjectId: screen.subjectId };
-  return HOME;
+  const topic = screen.name === 'topic' ? findTopic(screen.topicId) : undefined;
+  return topic ? { name: 'category', categoryId: topic.category } : HOME;
 }
 
 /**
- * Fanlar bo'limi navigatsiyasi. Brauzer tarixidan foydalanadi:
+ * "Qidiruv" bo'limi navigatsiyasi. Brauzer tarixidan foydalanadi:
  * telefondagi "orqaga" tugmasi ham bir pog'ona orqaga qaytaradi.
  */
-export function useSubjectsNav() {
+export function useBrowseNav() {
   const [screen, setScreen] = useState<Screen>(() => readState()?.screen ?? HOME);
 
   useEffect(() => {
