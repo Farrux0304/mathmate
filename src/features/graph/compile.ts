@@ -1,5 +1,5 @@
 import type { MathNode } from 'mathjs';
-import { mathRad as math } from '../../utils/math';
+import { mathGraph as math } from '../../utils/math';
 
 /** y = f(x) funksiyasi. Aniqlanmagan nuqtada NaN qaytaradi. */
 export type PlotFn = (x: number) => number;
@@ -28,13 +28,13 @@ export function normalizeFunction(input: string): string {
     .replace(/π/g, 'pi')
     .replace(/√\s*([a-z0-9.]+)/g, 'sqrt($1)')
     .replace(/√/g, 'sqrt')
-    .replace(/\bln\b/g, 'log')
-    .replace(/\blg\b/g, 'log10')
-    .replace(/\bctg\b/g, 'cot')
-    .replace(/\btg\b/g, 'tan')
-    .replace(/\barcsin\b/g, 'asin')
-    .replace(/\barccos\b/g, 'acos')
-    .replace(/\barctg\b|\barctan\b/g, 'atan')
+    .replace(/(?<![a-z])ln\b/g, 'log') // \b emas: "2ln(x)" da raqam bilan harf orasida chegara yo'q
+    .replace(/(?<![a-z])lg\b/g, 'log10')
+    .replace(/(?<![a-z])ctg\b/g, 'cot')
+    .replace(/(?<![a-z])tg\b/g, 'tan')
+    .replace(/(?<![a-z])arcsin\b/g, 'asin')
+    .replace(/(?<![a-z])arccos\b/g, 'acos')
+    .replace(/(?<![a-z])(?:arctg|arctan)\b/g, 'atan')
     .replace(/\bnthroot\b/g, 'nthRoot')
     // x(x-2), 2pi(x+1), e(x) → ko'paytirish. Oldida harf bo'lsa (max(, exp() — funksiya, tegilmaydi.
     .replace(/(?<![a-z])(x|pi|e)\s*\(/g, '$1*(');
@@ -88,12 +88,32 @@ function findUnknownName(node: MathNode): string | null {
     const isFunctionName = parent?.type === 'FunctionNode' && path === 'fn';
     if (isFunctionName) {
       const known = typeof (math as unknown as Record<string, unknown>)[name] === 'function';
-      if (!known) problem = `Noma’lum funksiya: “${name}”. Masalan: sin, cos, tan, sqrt, log, abs.`;
+      if (!known) problem = `Noma’lum funksiya: “${name}”. Masalan: sin, cos, tg, sqrt, ln, lg, abs.`;
     } else if (!CONSTANTS.has(name)) {
       problem = `Noma’lum belgi: “${name}”. Grafik uchun faqat x o‘zgaruvchisidan foydalaning.`;
     }
   });
   return problem;
+}
+
+/**
+ * Asosi ko'rsatilmagan log bormi: log(x). Uni kimdir o'nli, kimdir natural deb tushunadi.
+ * log(8, 2) va log10(x) — aniq, ularga tegilmaydi. ln almashtirilishidan OLDINGI matn tekshiriladi.
+ */
+function hasAmbiguousLog(input: string): boolean {
+  const text = input.toLowerCase();
+  for (const m of text.matchAll(/(?<![a-z])log(?![a-z0-9])\s*/g)) {
+    let depth = 0;
+    let hasBase = false;
+    for (let i = m.index + m[0].length; i < text.length; i++) {
+      if (text[i] === '(') depth++;
+      else if (text[i] === ')') depth--;
+      else if (text[i] === ',' && depth === 1) hasBase = true;
+      if (depth <= 0) break; // qavs yopildi yoki log'dan keyin qavs umuman yo'q
+    }
+    if (!hasBase) return true;
+  }
+  return false;
 }
 
 /** Funksiya matnini tahlil qilib, tez hisoblanadigan f(x) yasaydi. */
@@ -102,6 +122,10 @@ export function compileFunction(input: string): CompileResult {
   if (!src) return { ok: false, error: 'Funksiyani kiriting, masalan: x^2 - 4' };
   if (src.includes('=')) {
     return { ok: false, error: 'Faqat o‘ng tomonni yozing: “y = 2x + 1” o‘rniga “2x + 1”.' };
+  }
+
+  if (hasAmbiguousLog(input)) {
+    return { ok: false, error: 'log o‘rniga ln (natural) yoki lg (o‘nli) yozing.' };
   }
 
   let node: MathNode;

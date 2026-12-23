@@ -18,6 +18,8 @@ export function Calculator() {
   const [showHistory, setShowHistory] = useState(false);
   /** Juda past ekranda qo'shimcha tugmalar (sin, cos, …) yig'iladi — shu holat ularni ochadi */
   const [showSci, setShowSci] = useState(false);
+  /** "2nd" yoqilgan: arcsin, arccos, arctg, |x|, ⁿ√, n!, vergul */
+  const [second, setSecond] = useState(false);
 
   const rootRef = useRef<HTMLDivElement>(null);
   useTextZoom(rootRef);
@@ -41,7 +43,7 @@ export function Calculator() {
       setTokens((prev) => {
         // "=" dan keyin raqam bosilsa — yangi hisob; amal bosilsa — Ans davom etadi
         if (result) {
-          const continues = /^[+\-*/^]/.test(text);
+          const continues = /^[+\-*/^!]/.test(text);
           return continues ? ['Ans', text] : [text];
         }
         return [...prev, text];
@@ -110,6 +112,8 @@ export function Calculator() {
         return equals();
       case 'fraction':
         return toggleFraction();
+      case 'second':
+        return setSecond((s) => !s);
     }
   };
 
@@ -177,7 +181,7 @@ export function Calculator() {
               type="button"
               className={`calc-sci-toggle${showSci ? ' is-active' : ''}`}
               aria-pressed={showSci}
-              aria-label="Qo‘shimcha tugmalar (sin, cos, log…)"
+              aria-label="Qo‘shimcha tugmalar (sin, cos, lg…)"
               onClick={() => {
                 setShowSci((s) => !s);
                 setShowHistory(false);
@@ -258,15 +262,19 @@ export function Calculator() {
         ) : (
           <section className="keypad" aria-label="Kalkulyator tugmalari">
             <div className="keypad__grid keypad__grid--sci">
-              {SCIENTIFIC_KEYS.map((k) => (
+              {SCIENTIFIC_KEYS.map((def) => (second && def.second) || def).map((k) => (
                 <button
                   key={k.label}
                   type="button"
-                  className={`key key--${k.variant ?? 'num'}${k.action === 'fraction' && asFraction ? ' is-on' : ''}`}
+                  className={`key key--${k.variant ?? 'num'}${
+                    (k.action === 'fraction' && asFraction) || (k.action === 'second' && second) ? ' is-on' : ''
+                  }`}
                   aria-label={k.aria ?? k.label}
+                  aria-pressed={k.action === 'second' ? second : undefined}
                   onClick={() => {
                     press(k);
-                    setShowSci(false);
+                    // "2nd" faqat sahifani almashtiradi — panel ochiq qoladi
+                    if (k.action !== 'second') setShowSci(false);
                   }}
                 >
                   <span className="key__label">{k.label}</span>

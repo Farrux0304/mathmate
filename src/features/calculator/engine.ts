@@ -1,5 +1,5 @@
 import { formatNumber } from '../../utils/format';
-import { mathDeg, mathRad } from '../../utils/math';
+import { CalcError, mathDeg, mathRad } from '../../utils/math';
 
 export type AngleMode = 'deg' | 'rad';
 
@@ -13,12 +13,26 @@ export function autoClose(expr: string): string {
   return expr + ')'.repeat(open);
 }
 
+/**
+ * math.js LaTeX'ini maktab yozuviga o'tkazadi. math.js shunday chiqaradi:
+ * asin → \sin^{-1}, tan → \tan, cot → \cot, log10 → \log_{10}, log → \ln (bu o'zgarmaydi).
+ */
+function schoolNotation(tex: string): string {
+  return tex
+    .replace(/\\sin\^\{-1\}/g, '\\operatorname{arcsin}')
+    .replace(/\\cos\^\{-1\}/g, '\\operatorname{arccos}')
+    .replace(/\\tan\^\{-1\}/g, '\\operatorname{arctg}')
+    .replace(/\\tan(?![a-z])/g, '\\operatorname{tg}')
+    .replace(/\\cot(?![a-z])/g, '\\operatorname{ctg}')
+    .replace(/\\log_\{10\}/g, '\\operatorname{lg}');
+}
+
 /** Ifodani LaTeX ko'rinishiga o'tkazadi. Tahlil qilib bo'lmasa — null. */
 export function exprToTex(expr: string): string | null {
   if (!expr.trim()) return null;
   try {
     const node = mathRad.parse(autoClose(expr));
-    return node.toTex({ parenthesis: 'keep', implicit: 'hide' });
+    return schoolNotation(node.toTex({ parenthesis: 'keep', implicit: 'hide' }));
   } catch {
     return null;
   }
@@ -65,8 +79,7 @@ export function evaluate(
   try {
     value = math.evaluate(source, { Ans: ans });
   } catch (e) {
-    const msg = e instanceof Error ? e.message : '';
-    if (/aniqlanmagan/.test(msg)) throw e;
+    if (e instanceof CalcError) throw e;
     throw new Error('Ifodada xato bor');
   }
 
@@ -99,5 +112,5 @@ export function evaluate(
 
 /** Saqlangan ifodani tugma "tokenlari"ga ajratadi (⌫ bitta funksiyani butunlay o'chirishi uchun). */
 export function tokenize(expr: string): string[] {
-  return expr.match(/(?:sqrt|nthRoot|log10|log|sin|cos|tan)\(|pi|Ans|./g) ?? [];
+  return expr.match(/(?:sqrt|nthRoot|log10|log|asin|acos|atan|sin|cos|tan|cot|abs)\(|pi|Ans|./g) ?? [];
 }

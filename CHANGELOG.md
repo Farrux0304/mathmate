@@ -1,5 +1,11 @@
 # O'zgarishlar
 
+## 0.8.1
+
+- Kalkulyator: ctg, arcsin, arccos, arctg, |x| va n! qo'shildi ("2nd" tugmasi), yozuvlar maktabdagidek: tg, ctg, lg, ln.
+- Grafik: asosi yozilmagan log(x) o'rniga ln yoki lg so'raladi; 2ln(x), 3tg(x) kabi yozuvlar ishlaydi.
+- Fizika: irratsional javob bitta kasr ko'rinishida — (−1 + √41)/2.
+
 ## 0.8.0
 
 - Yechuvchi va grafik uchun umumiy ekran klaviaturasi.

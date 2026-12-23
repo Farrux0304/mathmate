@@ -1,4 +1,4 @@
-import { Fraction } from '../../utils/fraction';
+import { Fraction, lcm } from '../../utils/fraction';
 import { approx } from '../../utils/format';
 import { Exact } from '../geometry/exact';
 
@@ -47,9 +47,18 @@ export function plainNum(f: Fraction): string {
   return `${f.n}/${f.d}`;
 }
 
-/** Aniq son LaTeX'da (ratsional bo'lsa — o'nli yoki kasr) */
+/** Aniq son LaTeX'da: ratsional bo'lsa — o'nli yoki kasr; yig'indi bo'lsa — bitta kasr: (−1 + √41)/2 */
 export function exactTex(e: Exact): string {
-  return e.isRational() ? texNum(e.rational()) : e.toLatex();
+  if (e.isRational()) return texNum(e.rational());
+  if (e.terms.length > 1) {
+    const den = e.terms.reduce((d, t) => lcm(d, t.coef.d), 1);
+    try {
+      if (den > 1) return `\\frac{${e.scale(den).toLatex()}}{${den}}`;
+    } catch {
+      // Umumiy maxraj juda katta son bo'lib ketdi — hadlar alohida yoziladi
+    }
+  }
+  return e.toLatex();
 }
 
 /** Taxminiy qiymat — faqat javob aniq o'nli son bo'lmasa */

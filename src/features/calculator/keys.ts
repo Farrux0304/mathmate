@@ -1,6 +1,6 @@
 /** Kalkulyator tugmalari ta'rifi. */
 
-export type KeyAction = 'clear' | 'back' | 'equals' | 'fraction';
+export type KeyAction = 'clear' | 'back' | 'equals' | 'fraction' | 'second';
 
 export interface KeyDef {
   /** Tugmadagi yozuv */
@@ -15,24 +15,30 @@ export interface KeyDef {
   wide?: boolean;
   /** Ekran o'quvchilar uchun izoh */
   aria?: string;
+  /** "2nd" yoqilganda shu joyda turadigan tugma */
+  second?: KeyDef;
 }
 
+/**
+ * 3 qator × 5 ustun: 21 ta tugma bitta sahifaga sig'maydi, shuning uchun
+ * kamroq ishlatiladiganlari "2nd" orqasida. Qolganlari ikkala sahifada bir joyda turadi.
+ */
 export const SCIENTIFIC_KEYS: KeyDef[] = [
-  { label: 'sin', insert: 'sin(', variant: 'fn' },
-  { label: 'cos', insert: 'cos(', variant: 'fn' },
-  { label: 'tan', insert: 'tan(', variant: 'fn' },
-  { label: 'log', insert: 'log10(', variant: 'fn', aria: 'o‘nli logarifm' },
-  { label: 'ln', insert: 'log(', variant: 'fn', aria: 'natural logarifm' },
+  { label: '2nd', action: 'second', variant: 'fn', aria: 'ikkinchi sahifa: arcsin, arccos, arctg, modul, n!' },
+  { label: 'sin', insert: 'sin(', variant: 'fn', aria: 'sinus', second: { label: 'arcsin', insert: 'asin(', variant: 'fn', aria: 'arksinus' } },
+  { label: 'cos', insert: 'cos(', variant: 'fn', aria: 'kosinus', second: { label: 'arccos', insert: 'acos(', variant: 'fn', aria: 'arkkosinus' } },
+  { label: 'tg', insert: 'tan(', variant: 'fn', aria: 'tangens', second: { label: 'arctg', insert: 'atan(', variant: 'fn', aria: 'arktangens' } },
+  { label: 'ctg', insert: 'cot(', variant: 'fn', aria: 'kotangens', second: { label: '|x|', insert: 'abs(', variant: 'fn', aria: 'modul' } },
 
-  { label: '√', insert: 'sqrt(', variant: 'fn', aria: 'kvadrat ildiz' },
-  { label: 'ⁿ√', insert: 'nthRoot(', variant: 'fn', aria: 'n-darajali ildiz' },
-  { label: 'x²', insert: '^2', variant: 'fn', aria: 'kvadrat' },
-  { label: 'xⁿ', insert: '^', variant: 'fn', aria: 'daraja' },
-  { label: 'π', insert: 'pi', variant: 'fn', aria: 'pi soni' },
+  { label: 'lg', insert: 'log10(', variant: 'fn', aria: 'o‘nli logarifm' },
+  { label: 'ln', insert: 'log(', variant: 'fn', aria: 'natural logarifm' },
+  { label: '√', insert: 'sqrt(', variant: 'fn', aria: 'kvadrat ildiz', second: { label: 'ⁿ√', insert: 'nthRoot(', variant: 'fn', aria: 'n-darajali ildiz' } },
+  { label: 'x²', insert: '^2', variant: 'fn', aria: 'kvadrat', second: { label: 'n!', insert: '!', variant: 'fn', aria: 'faktorial' } },
+  { label: 'xⁿ', insert: '^', variant: 'fn', aria: 'daraja', second: { label: ',', insert: ',', variant: 'fn', aria: 'vergul (argument ajratuvchi)' } },
 
   { label: '(', insert: '(', variant: 'fn' },
   { label: ')', insert: ')', variant: 'fn' },
-  { label: ',', insert: ',', variant: 'fn', aria: 'vergul (argument ajratuvchi)' },
+  { label: 'π', insert: 'pi', variant: 'fn', aria: 'pi soni' },
   { label: 'e', insert: 'e', variant: 'fn', aria: 'Eyler soni' },
   { label: 'a/b', action: 'fraction', variant: 'fn', aria: 'natijani kasr yoki o‘nli ko‘rinishda ko‘rsatish' },
 ];
@@ -68,5 +74,5 @@ export const KEYBOARD_MAP: Record<string, string> = {
   '0': '0', '1': '1', '2': '2', '3': '3', '4': '4',
   '5': '5', '6': '6', '7': '7', '8': '8', '9': '9',
   '+': '+', '-': '-', '*': '*', '/': '/', '^': '^',
-  '(': '(', ')': ')', '.': '.', ',': ',',
+  '(': '(', ')': ')', '.': '.', ',': ',', '!': '!',
 };
