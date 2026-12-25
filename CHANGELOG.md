@@ -1,5 +1,9 @@
 # O'zgarishlar
 
+## 0.10.2
+
+- Fikr bildirish havolasi qo‘shildi: bosh sahifa, mavzu sahifasi va bo‘sh qidiruv natijasidagi tugmalar ishlaydi.
+
 ## 0.10.1
 
 - Qidiruv yangi o‘zbek alifbosini ham tushunadi: ö, ğ, ş, ç ("çiziqli" = "chiziqli", "köpaytiriş" = "ko‘paytirish").
