@@ -1,7 +1,6 @@
-import { useRef, useState } from 'react';
+import { useState } from 'react';
 import { createPortal } from 'react-dom';
 import type { MathKeyboardControl } from '../hooks/useMathKeyboard';
-import { useTextZoom } from '../hooks/useTextZoom';
 
 /** App.tsx dagi joy: klaviatura shu yerga chiziladi va sahifa balandligini qisqartiradi */
 export const KEYBOARD_SLOT_ID = 'keyboard-slot';
@@ -139,8 +138,6 @@ export function MathKeyboard(props: MathKeyboardProps) {
 function Panel({ kb, pages, onEnter, prepare }: MathKeyboardProps) {
   const [pageIndex, setPageIndex] = useState(0);
   const page = pages[pageIndex] ?? pages[0];
-  const rootRef = useRef<HTMLDivElement>(null);
-  useTextZoom(rootRef);
 
   const press = (k: Key) => {
     if (k.insert !== undefined) return kb.insert(k.insert, prepare);
@@ -158,7 +155,6 @@ function Panel({ kb, pages, onEnter, prepare }: MathKeyboardProps) {
 
   return (
     <div
-      ref={rootRef}
       className="math-kb"
       role="group"
       aria-label="Klaviatura"

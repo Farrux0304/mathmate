@@ -1,5 +1,14 @@
 # O'zgarishlar
 
+## 0.10.3
+
+- Ilova faqat tik (portrait) holatda ishlaydi, telefon yotqizilganda aylanmaydi. Gorizontal rejim keyingi versiyada.
+- Kichik telefonlar (320–360 px): uzun formulalar kesilmaydi, sig‘guncha kichrayadi; bo‘lim nomlari so‘z o‘rtasidan bo‘linmaydi; sarlavha uzun bo‘lsa ikkinchi qatorga o‘tadi; yechuvchida kiritish maydoni kengaydi.
+- Planshetda tarkib markazda, kengligi 640 px gacha.
+- Telefonda katta shrift yoqilganda (130–150%) sahifalar, kalkulyator va ekran klaviaturasi sig‘adi.
+- Telefon klaviaturasi ochilganda pastki menyu yashirinadi va kiritish maydoni ko‘rinib turadi; ochiq klaviaturada kontent holat paneli tagiga kirmaydi.
+- "Kvadrat va kub ildizlar" sahifasida butun ekran siljib ketishi tuzatildi.
+
 ## 0.10.2
 
 - Fikr bildirish havolasi qo‘shildi: bosh sahifa, mavzu sahifasi va bo‘sh qidiruv natijasidagi tugmalar ishlaydi.

@@ -1,8 +1,7 @@
-import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { useCallback, useEffect, useMemo, useState } from 'react';
 import { MathView } from '../../components/MathView';
 import { HistoryIcon, TrashIcon } from '../../components/icons';
 import { useLocalStorage } from '../../hooks/useLocalStorage';
-import { useTextZoom } from '../../hooks/useTextZoom';
 import { evaluate, exprToTex, tokenize, type AngleMode } from './engine';
 import { KEYBOARD_MAP, MAIN_KEYS, SCIENTIFIC_KEYS, type KeyDef } from './keys';
 import { HISTORY_KEY, pushHistory, type HistoryItem } from './history';
@@ -20,9 +19,6 @@ export function Calculator() {
   const [showSci, setShowSci] = useState(false);
   /** "2nd" yoqilgan: arcsin, arccos, arctg, |x|, ⁿ√, n!, vergul */
   const [second, setSecond] = useState(false);
-
-  const rootRef = useRef<HTMLDivElement>(null);
-  useTextZoom(rootRef);
 
   const expr = tokens.join('');
   const exprTex = useMemo(() => exprToTex(expr), [expr]);
@@ -156,7 +152,7 @@ export function Calculator() {
         : null;
 
   return (
-    <div className="calc" ref={rootRef}>
+    <div className="calc">
       <div className={`calc__body${showSci ? ' is-sci-open' : ''}`}>
         <section className="calc-display card" aria-live="polite">
           <div className="calc-display__top">

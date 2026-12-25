@@ -21,6 +21,12 @@
   --radius: 18px;
   --radius-sm: 14px;
   --nav-h: 72px;
+  /* Ilova ustunining eng katta kengligi (planshetda markazda turadi) */
+  --app-w: 560px;
+  /* Androiddagi "katta shrift" koeffitsienti (utils/textZoom.ts) */
+  --text-zoom: 1;
+  /* Sahifa ustiga chiqqan telefon klaviaturasi balandligi (utils/keyboardInset.ts) */
+  --kb-inset: 0px;
   /* Xavfsiz hududlar: kamera kesigi (notch), status bar va pastki navigatsiya paneli */
   --safe-bottom: env(safe-area-inset-bottom, 0px);
   --safe-top: env(safe-area-inset-top, 0px);
@@ -196,8 +202,8 @@ code {
   display: flex;
   flex-direction: column;
   height: 100%;
-  height: 100dvh;
-  max-width: 560px;
+  height: calc(100dvh - var(--kb-inset));
+  max-width: var(--app-w);
   margin: 0 auto;
   background: var(--bg);
   /* Yon tomondagi kesiklar (telefon yotiq holatda) kontentni yopmasin */
@@ -211,6 +217,11 @@ code {
   }
   .app {
     box-shadow: var(--shadow-lg);
+  }
+}
+@media (min-width: 720px) {
+  :root {
+    --app-w: 640px;
   }
 }
 
@@ -244,7 +255,7 @@ code {
   background: linear-gradient(135deg, var(--accent-2), var(--accent));
   color: var(--accent-text);
   font-weight: 700;
-  font-size: 21px;
+  font-size: calc(21px / var(--text-zoom));
 }
 
 .app-header__back {
@@ -257,19 +268,24 @@ code {
 }
 
 .app-header__name {
-  font-weight: 700;
-  font-size: 1.15rem;
-  line-height: 1.2;
-  white-space: nowrap;
+  /* Uzun nom kesilmaydi: tor ekranda ikkinchi qatorga o'tadi */
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
   overflow: hidden;
-  text-overflow: ellipsis;
+  overflow-wrap: break-word;
+  font-weight: 700;
+  font-size: min(1.15rem, 5.8vw / var(--text-zoom));
+  line-height: 1.25;
 }
 .app-header__title {
-  font-size: 0.85rem;
+  font-size: min(0.85rem, 4.6vw / var(--text-zoom));
   color: var(--text-2);
 }
 
 .app-main {
+  /* Ichidagi absolute elementlar shu yerda qolsin — aks holda butun hujjat cho'zilib, siljib ketadi */
+  position: relative;
   flex: 1;
   overflow-y: auto;
   padding: 6px 16px calc(var(--nav-h) + var(--safe-bottom) + 20px);
@@ -323,11 +339,11 @@ code {
 /* ============ Pastki navigatsiya ============ */
 .bottom-nav {
   position: fixed;
-  bottom: 0;
+  bottom: var(--kb-inset);
   left: 50%;
   transform: translateX(-50%);
   width: 100%;
-  max-width: 560px;
+  max-width: var(--app-w);
   height: calc(var(--nav-h) + var(--safe-bottom));
   padding: 0 calc(12px + var(--safe-right)) var(--safe-bottom) calc(12px + var(--safe-left));
   display: flex;
@@ -371,6 +387,15 @@ code {
 .bottom-nav__label {
   white-space: nowrap;
 }
+/* Telefon klaviaturasi ochilganda (oyna past) menyu joy olmaydi — natijalarga qoladi */
+@media (max-height: 480px) {
+  .app:has(input:focus) .bottom-nav {
+    display: none;
+  }
+  .app:has(input:focus) .app-main {
+    padding-bottom: 20px;
+  }
+}
 
 /* ============ Umumiy elementlar ============ */
 .card {
@@ -407,6 +432,7 @@ code {
   font-weight: 600;
 }
 .chip--btn {
+  min-height: 36px;
   border: 1px solid var(--border);
   background: var(--surface);
   color: var(--text);
@@ -494,11 +520,15 @@ code {
 }
 .math--block {
   display: block;
+  /* Daraja va ildiz belgilari qatordan biroz chiqib turadi — kesilmasligi uchun joy */
+  padding: calc(7px * var(--text-zoom)) 0;
   overflow-x: auto;
   overflow-y: hidden;
 }
 .math--block .katex-display {
-  margin: 0.3em 0;
+  margin: 0;
+  /* Tor ekranda uzun formula sig'guncha kichrayadi (MathView) */
+  font-size: calc(1em * var(--fit, 1));
 }
 
 /* ============ Ekranga sig'adigan bo'lim (kalkulyator) ============ */
@@ -611,16 +641,25 @@ code {
   border-radius: 10px;
   background: var(--key-op);
   color: var(--accent);
-  font-size: 0.8rem;
+  font-size: min(0.8rem, 16px / var(--text-zoom));
   font-weight: 700;
+}
+/* Katta shriftda bu qator ifoda va natijadan joy olib qo'ymasin */
+.calc-display__top .chip,
+.calc-display__top .seg button {
+  font-size: min(0.8rem, 16px / var(--text-zoom));
+  line-height: 1.4;
 }
 .calc-sci-toggle.is-active {
   background: var(--accent);
   color: var(--accent-text);
 }
 
+/* Har bir qator — o'zi o'lchov konteyneri: yozuv aynan shu qator balandligiga moslanadi */
 .calc-display__expr,
 .calc-display__result {
+  container-type: size;
+  flex: 1 1 0;
   display: flex;
   align-items: center;
   min-height: 0;
@@ -634,34 +673,41 @@ code {
 .calc-display__result > :first-child {
   margin-left: auto;
 }
-.calc-display__expr {
-  flex: 1 1 0;
-  font-size: 1.1rem;
-  font-size: min(1.35rem, 16cqh / var(--text-zoom, 1));
+.calc-display__expr > * {
+  font-size: min(1.35rem, 52cqh / var(--text-zoom));
 }
 .calc-display__result {
-  flex: 1 1 0;
-  font-size: 1.4rem;
-  font-size: min(1.9rem, 22cqh / var(--text-zoom, 1));
   font-weight: 600;
+}
+.calc-display__result > * {
+  font-size: min(1.9rem, 62cqh / var(--text-zoom));
 }
 /* Kasrli yozuv balandroq — displeydan qirqilmasligi uchun kichikroq */
 .calc-display__expr.is-tall {
-  font-size: min(1.25rem, 14cqh / var(--text-zoom, 1));
+  flex-grow: 1.3;
 }
-.calc-display__result.is-tall {
-  font-size: min(1.5rem, 14cqh / var(--text-zoom, 1));
+.calc-display__expr.is-tall > * {
+  font-size: min(1.25rem, 40cqh / var(--text-zoom));
 }
-.calc-display__result .muted {
-  font-size: 0.75em;
+.calc-display__result.is-tall > * {
+  font-size: min(1.5rem, 40cqh / var(--text-zoom));
+}
+.calc-display__result > .muted {
+  font-size: min(1.42rem, 48cqh / var(--text-zoom));
   font-weight: 400;
+}
+.calc-display__result.is-tall > .muted {
+  font-size: min(1.15rem, 38cqh / var(--text-zoom));
+}
+.calc-display__result > .error-text {
+  font-size: min(1rem, 50cqh / var(--text-zoom));
 }
 .calc-display__eq {
   color: var(--text-2);
   margin-right: 6px;
 }
-.calc-display__hint {
-  font-size: min(0.78rem, 13cqh / var(--text-zoom, 1));
+.calc-display__result > .calc-display__hint {
+  font-size: min(0.78rem, 38cqh / var(--text-zoom));
   font-weight: 400;
   color: var(--accent);
   text-align: right;
@@ -894,7 +940,7 @@ code {
   height: 44px;
   padding: 0 8px;
   border-radius: 10px;
-  font-size: calc(0.8rem / var(--text-zoom, 1));
+  font-size: calc(min(0.8rem, 4.2vw) / var(--text-zoom, 1));
   font-weight: 600;
   white-space: nowrap;
 }
@@ -923,10 +969,14 @@ code {
   font-size: min(1.1rem, 44cqh / var(--text-zoom, 1), 22cqw / var(--text-zoom, 1));
 }
 
-/* Yotiq holat: balandlik kam — sarlavha yashirinadi, qatorlar pasayadi */
+/* Yotiq holat yoki telefon klaviaturasi ochiq: balandlik kam — sarlavha yashirinadi, qatorlar pasayadi */
 @media (max-height: 500px) and (orientation: landscape) {
   .app--kb .app-header {
     display: none;
+  }
+  /* Sarlavha yo'q — kontent holat paneli (soat, batareya) tagiga kirib qolmasin */
+  .app--kb {
+    padding-top: var(--safe-top);
   }
   .math-kb {
     --row-h: 34px;
@@ -941,8 +991,22 @@ code {
 /* ============ Yechim ============ */
 .solver__form {
   display: flex;
+  /* Tor ekran yoki katta shriftda "Yechish" pastga tushadi — inputga joy yetadi */
+  flex-wrap: wrap;
   gap: 8px;
   margin-top: 12px;
+}
+
+.solver__form .text-input {
+  flex: 999 1 calc(13.5rem * var(--text-zoom));
+}
+.solver__form .btn {
+  /* Yonma-yon tursa — o'z kengligida, pastga tushsa — butun qatorda */
+  flex: 1 0 auto;
+}
+.solver__form .text-input::placeholder,
+.fn-row__input::placeholder {
+  font-size: 0.9em;
 }
 
 .helper-keys {
@@ -1108,7 +1172,10 @@ code {
   font-size: 0.85rem;
 }
 .formula__legend-row dt {
+  /* Belgi izoh ustiga chiqib ketmasin */
+  flex-shrink: 0;
   min-width: 56px;
+  max-width: 50%;
   font-weight: 600;
 }
 .formula__legend-row dd {
@@ -1243,7 +1310,7 @@ code {
 }
 .fn-row__remove {
   flex-shrink: 0;
-  font-size: 1.3rem;
+  font-size: min(1.3rem, 28px / var(--text-zoom));
   line-height: 1;
 }
 .fn-row__remove:hover {
@@ -1712,7 +1779,8 @@ code {
   padding-right: 10px;
 }
 .search--lg .search__input::placeholder {
-  font-size: 0.94em;
+  /* 94px — chetki oraliqlar va belgi; 17em — yozuv uzunligi: 320 px ekranda ham to'liq ko'rinadi */
+  font-size: min(0.94em, (min(100vw, var(--app-w)) - 94px) / 17 / var(--text-zoom));
 }
 /* O'zimizning "×" tugmamiz bor — brauzerniki yashiriladi */
 .search__input::-webkit-search-cancel-button {
@@ -1726,7 +1794,7 @@ code {
   height: 44px;
   border-radius: 14px;
   color: var(--text-2);
-  font-size: 1.5rem;
+  font-size: min(1.5rem, 32px / var(--text-zoom));
   line-height: 1;
 }
 .search__clear:active {
@@ -1735,15 +1803,17 @@ code {
 
 .category-grid {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  /* Ko'pi bilan 2 ustun; katta shriftda tor ekranda 1 ustun */
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, max(8rem * var(--text-zoom), 50% - 6px)), 1fr));
   gap: 12px;
 }
 .category-card {
+  container-type: inline-size;
   display: flex;
   flex-direction: column;
   align-items: flex-start;
   gap: 4px;
-  padding: 14px;
+  padding: 14px 12px;
   text-align: left;
   background: var(--surface);
   border: 1px solid var(--border);
@@ -1771,6 +1841,8 @@ code {
 }
 .category-card__title {
   max-width: 100%;
+  /* Eng uzun so'z ("soddalashtirish") o'rtasidan bo'linmasin */
+  font-size: min(1rem, 11.8cqw / var(--text-zoom));
   font-weight: 700;
   line-height: 1.3;
   overflow-wrap: break-word;
@@ -1790,10 +1862,11 @@ code {
   flex-direction: column;
   align-items: center;
   gap: 8px;
-  padding: 14px 4px;
+  padding: 14px 2px;
   border-radius: 16px;
   background: var(--surface-2);
-  font-size: 0.85rem;
+  /* Uchta ustunga "Kalkulyator" katta shriftda ham sig'sin */
+  font-size: min(0.85rem, 4.3vw / var(--text-zoom));
   font-weight: 600;
 }
 .quick-tool svg {
@@ -1889,11 +1962,13 @@ code {
 }
 .topic-row__title {
   font-weight: 600;
+  font-size: min(1rem, 6.4vw / var(--text-zoom));
   line-height: 1.35;
+  overflow-wrap: anywhere;
 }
 .topic-row__meta {
   color: var(--text-2);
-  font-size: 0.85rem;
+  font-size: min(0.85rem, 5.4vw / var(--text-zoom));
 }
 .topic-row__chevron {
   flex-shrink: 0;
@@ -1947,8 +2022,10 @@ code {
 }
 .topic__title {
   margin: 0;
-  font-size: 1.45rem;
+  max-width: 100%;
+  font-size: min(1.45rem, 8.8vw / var(--text-zoom));
   line-height: 1.3;
+  overflow-wrap: break-word;
 }
 .topic__hero .kind-badge {
   background: var(--surface);
@@ -1988,6 +2065,8 @@ code {
 }
 .example__answer {
   margin-top: 8px;
+  /* Javobdagi uzun bo'lak qatorga bo'linmaydi — katta shriftda ham ekranga sig'sin */
+  font-size: min(1rem, 6.2vw / var(--text-zoom));
   color: var(--text-2);
 }
 .example__label {
@@ -2138,16 +2217,26 @@ code {
 .table-wrap {
   overflow-x: auto;
 }
+/* Yon tomonga suriladigan uzun formula: davomi bor tomonda yengil soya ko'rinadi */
+.formula__tex .math--block[data-scroll],
+.step__math .math--block[data-scroll] {
+  --shade: color-mix(in srgb, var(--text) 16%, transparent);
+  background:
+    linear-gradient(90deg, var(--surface) 40%, transparent) 0 0 / 32px 100% no-repeat local,
+    linear-gradient(270deg, var(--surface) 40%, transparent) 100% 0 / 32px 100% no-repeat local,
+    linear-gradient(90deg, var(--shade), transparent) 0 0 / 10px 100% no-repeat scroll,
+    linear-gradient(270deg, var(--shade), transparent) 100% 0 / 10px 100% no-repeat scroll;
+}
 .theory-table {
   width: 100%;
   border-collapse: separate;
   border-spacing: 0;
-  font-size: 0.9rem;
+  font-size: min(0.9rem, 4.5vw / var(--text-zoom));
   line-height: 1.4;
 }
 .theory-table th,
 .theory-table td {
-  padding: 9px 10px;
+  padding: 9px 8px;
   text-align: left;
   vertical-align: top;
   border-bottom: 1px solid var(--border);
@@ -2155,7 +2244,7 @@ code {
 .theory-table thead th {
   background: var(--subj-soft);
   font-weight: 700;
-  font-size: 0.82rem;
+  font-size: 0.92em;
 }
 .theory-table thead th:first-child {
   border-top-left-radius: 12px;
